@@ -213,15 +213,6 @@
       </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section class="py-20 bg-gray-50">
-      <div class="max-w-6xl mx-auto px-6">
-        <h3 class="text-3xl md:text-4xl font-extrabold text-center mb-12">Lo que dicen mis clientes</h3>
-
-        <div id="testimonialsGrid" class="grid md:grid-cols-3 gap-8"></div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="py-20">
       <div class="max-w-3xl mx-auto px-6">
@@ -430,23 +421,6 @@
       document.getElementById("waBasic").href = wa("Hola, me interesa el paquete Página Esencial ($800.000)")
       document.getElementById("waStandard").href = wa("Hola, me interesa el paquete Web Negocio ($1.500.000)")
       document.getElementById("waPremium").href = wa("Hola, me interesa el paquete Web Premium ($2.200.000)")
-
-      // Testimonios (editables desde config.js → CONFIG.testimonials)
-      const testimonials = (CONFIG.testimonials && CONFIG.testimonials.length)
-        ? CONFIG.testimonials
-        : [
-            "Me llegó más de 10 clientes nuevos el primer mes. La inversión se pagó sola.",
-            "En 3 días ya tenía mi página y los clientes me escribían por WhatsApp.",
-            "Por fin mi negocio se ve profesional. Antes solo tenía Instagram."
-          ]
-
-      document.getElementById("testimonialsGrid").innerHTML = testimonials.map(t => `
-        <figure class="bg-white rounded-2xl border shadow-sm p-8">
-          <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
-          <blockquote class="text-gray-600 mb-6">“${t}”</blockquote>
-          <figcaption class="text-sm font-semibold text-gray-800">Cliente verificado</figcaption>
-        </figure>
-      `).join("")
 
       // FAQ
       const FAQS = [
