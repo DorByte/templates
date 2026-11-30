@@ -89,3 +89,33 @@ const link = `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(message)}`
 const badgeMsg = `Hola, me interesa una página web como esta demo`
 document.getElementById("demoBadge").href =
     `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(badgeMsg)}`
+
+// ===============================
+// PULIDO: ANIMACIONES + FAQ
+// ===============================
+
+if (CONFIG.faq && CONFIG.faq.length) {
+    document.getElementById("faqSection").classList.remove("hidden")
+    document.getElementById("faqList").innerHTML = CONFIG.faq.map(f => `
+    <div class="faq-item reveal bg-white rounded-2xl shadow-sm overflow-hidden">
+      <button class="faq-q w-full flex justify-between items-center gap-4 p-5 font-semibold text-left">
+        <span>${f.q}</span>
+        <span class="faq-icon text-xl text-gray-400 flex-shrink-0">+</span>
+      </button>
+      <div class="faq-a"><p class="px-5 pb-5 text-sm text-gray-500">${f.a}</p></div>
+    </div>`).join("")
+    document.querySelectorAll(".faq-q").forEach(btn =>
+        btn.addEventListener("click", () => btn.closest(".faq-item").classList.toggle("open"))
+    )
+}
+
+// Reveal on scroll
+document.querySelectorAll("section:not([class*='bg-gray-900'])").forEach(s => s.classList.add("reveal"))
+document.querySelectorAll("#servicesGrid > *, #galleryGrid img, #trustList > *").forEach(el => el.classList.add("reveal"))
+
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target) }
+    })
+}, { threshold: 0.1 })
+document.querySelectorAll(".reveal").forEach(el => io.observe(el))

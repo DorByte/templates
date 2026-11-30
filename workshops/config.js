@@ -51,5 +51,12 @@ const CONFIG = {
         "Atención rápida",
         "Técnicos especializados",
         "Garantía en servicios"
+    ],
+
+    faq: [
+        { q: "¿Cuánto cuesta un diagnóstico?", a: "El diagnóstico tiene un costo que se descuenta de la reparación si decides hacer el trabajo con nosotros." },
+        { q: "¿Las reparaciones tienen garantía?", a: "Sí, todas nuestras reparaciones incluyen garantía escrita. Los detalles se te informan antes de iniciar." },
+        { q: "¿Necesito pedir cita?", a: "Puedes llegar directamente, pero agenda por WhatsApp para evitar esperas." },
+        { q: "¿Trabajan con todos los vehículos?", a: "Sí, atendemos vehículos nacionales e importados de todas las marcas." }
     ]
 }

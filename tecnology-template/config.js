@@ -62,5 +62,19 @@ const CONFIG = {
             price: "$900.000",
             image: "assets/images/airpods.webp"
         }
+    ],
+
+    features: [
+        { icon: "📱", title: "Productos originales", desc: "Solo mercancía con garantía oficial." },
+        { icon: "🔧", title: "Soporte técnico", desc: "Asistencia especializada post-venta." },
+        { icon: "🧾", title: "Factura electrónica", desc: "Todos tus pedidos con factura legal." },
+        { icon: "💳", title: "Cuotas sin interés", desc: "Paga a plazos con tarjetas aliadas." }
+    ],
+
+    faq: [
+        { q: "¿Los productos tienen garantía?", a: "Sí, todos nuestros productos incluyen garantía oficial del fabricante." },
+        { q: "¿Hacen envíos?", a: "Sí, despachamos a toda Colombia y también tienes opción de recoger en tienda." },
+        { q: "¿Ofrecen cuotas?", a: "Trabajamos con varias entidades para cuotas sin interés con tarjetas de crédito." },
+        { q: "¿Atienden reclamos?", a: "Por supuesto, escríbenos por WhatsApp y gestionamos tu caso de inmediato." }
     ]
 }

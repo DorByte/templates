@@ -10,6 +10,18 @@
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 16px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+#whatsappFloat{animation:waPulse 2.2s infinite}
+.faq-item .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:320px}
+.faq-item .faq-icon{transition:transform .3s ease}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+</style>
 
 </head>
 
@@ -89,6 +101,13 @@ Nuestro Trabajo
 
 </div>
 
+</section>
+
+<!-- FAQ -->
+<section id="faqSection" class="hidden py-20 bg-gray-50 text-center">
+  <h3 class="text-3xl font-bold mb-4">Preguntas frecuentes</h3>
+  <p class="text-gray-500 mb-12">Resolvemos tus dudas antes de escribirnos</p>
+  <div id="faqList" class="max-w-3xl mx-auto px-6 space-y-4 text-left"></div>
 </section>
 
 <!-- CTA -->

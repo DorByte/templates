@@ -67,5 +67,19 @@ const CONFIG = {
             image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80"
         }
 
+    ],
+
+    features: [
+        { icon: "🚚", title: "Envíos nacionales", desc: "Despachamos a cualquier ciudad de Colombia." },
+        { icon: "🔄", title: "Cambios gratis", desc: "30 días para cambios sin costo." },
+        { icon: "🆕", title: "Novedades semanales", desc: "Colecciones nuevas constantemente." },
+        { icon: "📏", title: "Todas las tallas", desc: "Desde XS hasta talla grande." }
+    ],
+
+    faq: [
+        { q: "¿Hacen envíos a toda Colombia?", a: "Sí, despachamos a todo el país. El tiempo de entrega varía según la ciudad." },
+        { q: "¿Puedo cambiar la talla?", a: "Claro, tienes 30 días para cambios sin costo si el producto está en perfecto estado." },
+        { q: "¿Tienen tienda física?", a: "Sí, también puedes visitarnos en nuestra tienda para probarte las prendas." },
+        { q: "¿Qué métodos de pago aceptan?", a: "Efectivo, Nequi, Daviplata, transferencia bancaria y tarjetas." }
     ]
 }

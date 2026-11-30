@@ -45,5 +45,19 @@ const CONFIG = {
         { icon: "💇‍♀️", name: "Peinados",  description: "Eventos, fiestas y ocasiones especiales." },
         { icon: "💆", name:"Tratamientos" , description:"Cuidado capilar y reparación profunda."}
 
+    ],
+
+    features: [
+        { icon: "💈", title: "Estilistas certificados", desc: "Profesionales con años de experiencia." },
+        { icon: "🧴", title: "Productos premium", desc: "Solo marcas profesionales para tu cabello." },
+        { icon: "📅", title: "Agenda fácil", desc: "Reserva tu cita por WhatsApp en segundos." },
+        { icon: "💳", title: "Formas de pago", desc: "Efectivo, transferencia y tarjeta." }
+    ],
+
+    faq: [
+        { q: "¿Necesito agendar cita?", a: "Recomendamos agendar para garantizar tu horario, aunque también atendemos por orden de llegada." },
+        { q: "¿Puedo ver trabajos anteriores?", a: "¡Claro! Escríbenos por WhatsApp y te compartimos nuestro portafolio de cortes y colores." },
+        { q: "¿Atienden niños?", a: "Sí, tenemos estilistas especializados en cortes infantiles." },
+        { q: "¿Hacen coloración y tratamientos?", a: "Sí, trabajamos coloración profesional, balayage, keratina y tratamientos capilares." }
     ]
 }

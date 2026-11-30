@@ -86,3 +86,50 @@ if (grid && CONFIG.services && CONFIG.services.length) {
     </div>
     `).join("")
 }
+
+// ===============================
+// PULIDO: ANIMACIONES + FEATURES + FAQ
+// ===============================
+
+const BRAND = CONFIG.color || "#ff4d6d"
+
+function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16)
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
+}
+
+if (CONFIG.features && CONFIG.features.length) {
+    document.getElementById("featuresSection").classList.remove("hidden")
+    document.getElementById("featuresGrid").innerHTML = CONFIG.features.map(f => `
+    <div class="reveal p-6 bg-white rounded-2xl shadow-sm border hover:shadow-md hover:-translate-y-1 transition duration-300">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4" style="background:${hexA(BRAND, .12)}">${f.icon}</div>
+      <h4 class="font-semibold mb-2">${f.title}</h4>
+      <p class="text-sm text-gray-500">${f.desc}</p>
+    </div>`).join("")
+}
+
+if (CONFIG.faq && CONFIG.faq.length) {
+    document.getElementById("faqSection").classList.remove("hidden")
+    document.getElementById("faqList").innerHTML = CONFIG.faq.map(f => `
+    <div class="faq-item reveal bg-white rounded-2xl shadow-sm overflow-hidden">
+      <button class="faq-q w-full flex justify-between items-center gap-4 p-5 font-semibold text-left">
+        <span>${f.q}</span>
+        <span class="faq-icon text-xl text-gray-400 flex-shrink-0">+</span>
+      </button>
+      <div class="faq-a"><p class="px-5 pb-5 text-sm text-gray-500">${f.a}</p></div>
+    </div>`).join("")
+    document.querySelectorAll(".faq-q").forEach(btn =>
+        btn.addEventListener("click", () => btn.closest(".faq-item").classList.toggle("open"))
+    )
+}
+
+// Reveal on scroll
+document.querySelectorAll("section:not(.hero)").forEach(s => s.classList.add("reveal"))
+document.querySelectorAll("#servicesGrid > *, .gallery-grid img").forEach(el => el.classList.add("reveal"))
+
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target) }
+    })
+}, { threshold: 0.1 })
+document.querySelectorAll(".reveal").forEach(el => io.observe(el))

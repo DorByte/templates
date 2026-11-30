@@ -54,5 +54,19 @@ const CONFIG = {
         "Excelente servicio, muy recomendado",
         "Profesionales y puntuales",
         "Volvería sin dudarlo"
+    ],
+
+    features: [
+        { icon: "⭐", title: "Atención personalizada", desc: "Cada cliente es único para nosotros." },
+        { icon: "⚡", title: "Respuesta rápida", desc: "Te contestamos en menos de 1 hora." },
+        { icon: "🛡️", title: "Garantía", desc: "Respaldo en todos nuestros servicios." },
+        { icon: "💬", title: "Asesoría directa", desc: "Te guiamos por WhatsApp en todo momento." }
+    ],
+
+    faq: [
+        { q: "¿Cómo los contacto?", a: "Escríbenos por WhatsApp o visítanos en nuestra dirección. Respondemos rápido." },
+        { q: "¿Atienden fines de semana?", a: "Sí, nuestro horario incluye sábados. Consulta disponibilidad por WhatsApp." },
+        { q: "¿Tienen precios fijos?", a: "Los precios varían según el servicio. Escríbenos y te enviamos una cotización sin compromiso." },
+        { q: "¿Atienden emergencias?", a: "Para urgencias, llámanos directamente o escríbenos por WhatsApp indicando que es una emergencia." }
     ]
 }
