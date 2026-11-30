@@ -57,6 +57,9 @@ const testimonials = CONFIG.testimonials && CONFIG.testimonials.length
   ? CONFIG.testimonials
   : ["Excelente servicio, muy recomendados", "Atención rápida y profesional", "Volvería sin dudarlo"]
 
+const features = info.features || []
+const faqs = info.faq || []
+
 // ===============================
 // 🔹 4. TEMA POR TIPO DE NEGOCIO
 // ===============================
@@ -130,7 +133,7 @@ if (!CONFIG.instagram && !CONFIG.facebook) {
 // Testimonios
 const testimonialsEl = document.getElementById("testimonials")
 testimonialsEl.innerHTML = testimonials
-  .map(t => `<blockquote class="border-l-4 border-black pl-4 text-left italic">“${t}”</blockquote>`)
+  .map((t, i) => `<blockquote class="reveal border-l-4 border-black pl-4 text-left italic" style="transition-delay:${i * 120}ms">“${t}”</blockquote>`)
   .join("")
 
 // Badges del hero (se ven sobre el overlay oscuro del banner)
@@ -145,7 +148,7 @@ if (stats.length) {
   document.getElementById("statsSection").classList.remove("hidden")
   document.getElementById("statsGrid").innerHTML = stats
     .map(s => `
-      <div>
+      <div class="reveal">
         <p class="text-4xl font-bold" style="color:var(--brand,#111)">${s.num}</p>
         <p class="text-sm text-gray-500 mt-1">${s.label}</p>
       </div>`)
@@ -156,8 +159,8 @@ if (stats.length) {
 if (plans.length) {
   document.getElementById("plansSection").classList.remove("hidden")
   document.getElementById("plansGrid").innerHTML = plans
-    .map(p => `
-      <div class="plan-card bg-white rounded-2xl shadow-sm border p-8 text-left flex flex-col">
+    .map((p, i) => `
+      <div class="plan-card reveal bg-white rounded-2xl shadow-sm border p-8 text-left flex flex-col" style="transition-delay:${i * 100}ms">
         <h4 class="font-semibold text-lg">${p.name}</h4>
         <p class="text-3xl font-bold my-3" style="color:var(--brand,#111)">${p.price}</p>
         <ul class="space-y-2 text-sm text-gray-500 mb-6 flex-1">
@@ -166,6 +169,47 @@ if (plans.length) {
         <a href="https://wa.me/${CONFIG.phone}" target="_blank" class="block text-center text-white py-2.5 rounded-xl text-sm font-semibold hover:opacity-80 transition" style="background-color:var(--brand,#000)">Elegir plan</a>
       </div>`)
     .join("")
+}
+
+// Por qué elegirnos
+if (features.length) {
+  document.getElementById("featuresSection").classList.remove("hidden")
+  document.getElementById("featuresGrid").innerHTML = features
+    .map(f => `
+      <div class="reveal p-6 bg-white rounded-2xl shadow-sm border hover:shadow-md hover:-translate-y-1 transition duration-300">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4" style="background:${theme.primary ? hexA(theme.primary, 0.12) : '#f3f4f6'}">${f.icon}</div>
+        <h4 class="font-semibold mb-2">${f.title}</h4>
+        <p class="text-sm text-gray-500">${f.desc}</p>
+      </div>`)
+    .join("")
+}
+
+// FAQ
+if (faqs.length) {
+  document.getElementById("faqSection").classList.remove("hidden")
+  document.getElementById("faqList").innerHTML = faqs
+    .map((f, i) => `
+      <div class="faq-item reveal bg-white rounded-2xl shadow-sm overflow-hidden">
+        <button class="faq-q w-full flex justify-between items-center gap-4 p-5 font-semibold text-left" data-faq="${i}">
+          <span>${f.q}</span>
+          <span class="faq-icon text-xl text-gray-400 flex-shrink-0">+</span>
+        </button>
+        <div class="faq-a"><p class="px-5 pb-5 text-sm text-gray-500">${f.a}</p></div>
+      </div>`)
+    .join("")
+  document.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", () => btn.closest(".faq-item").classList.toggle("open"))
+  })
+}
+
+// Marquee con badges (o servicios si no hay badges)
+const marqueeItems = badges.length ? badges : services.map(s => s.title).slice(0, 6)
+if (marqueeItems.length) {
+  const itemHTML = marqueeItems
+    .map(t => `<span class="flex items-center gap-3 text-gray-300 text-sm font-medium px-6 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>${t}</span>`)
+    .join("")
+  document.getElementById("marqueeTrack").innerHTML = itemHTML + itemHTML
+  document.getElementById("marquee").classList.remove("hidden")
 }
 
 // Secciones opcionales
@@ -200,9 +244,9 @@ const servicesContainer = document.getElementById("services")
 
 if (servicesContainer && services.length) {
   servicesContainer.innerHTML = services
-    .map(service => `
-    <div class="p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition text-left">
-      ${service.icon ? `<p class="text-3xl mb-3">${service.icon}</p>` : ""}
+    .map((service, i) => `
+    <div class="reveal p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300 text-left" style="transition-delay:${i * 80}ms">
+      ${service.icon ? `<div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style="background:${theme.primary ? hexA(theme.primary, 0.12) : '#f3f4f6'}">${service.icon}</div>` : ""}
       <h4 class="font-semibold text-lg mb-2">${service.title}</h4>
       <p class="text-gray-500 text-sm">${service.detail}</p>
     </div>`)
@@ -219,8 +263,8 @@ const lightboxImg = document.getElementById("lightboxImg")
 
 if (galleryContainer && gallery.length) {
   galleryContainer.innerHTML = gallery
-    .map(img => `
-    <div class="overflow-hidden rounded-2xl cursor-pointer">
+    .map((img, i) => `
+    <div class="reveal overflow-hidden rounded-2xl cursor-pointer" style="transition-delay:${(i || 0) * 60}ms">
       <img src="${img}" loading="lazy" alt="${CONFIG.businessName}"
       class="w-full h-52 object-cover hover:scale-110 transition duration-300"
       onclick="openLightbox('${img}')">
@@ -280,3 +324,18 @@ else instagramLink.parentElement.style.display = "none"
 
 if (CONFIG.facebook) facebookLink.href = CONFIG.facebook
 else facebookLink.parentElement.style.display = "none"
+
+// ===============================
+// 🔹 12. ANIMACIONES AL HACER SCROLL
+// ===============================
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible")
+      revealObserver.unobserve(entry.target)
+    }
+  })
+}, { threshold: 0.12 })
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el))

@@ -16,6 +16,29 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Oswald:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <style>
+      html { scroll-behavior: smooth; }
+      section[id] { scroll-margin-top: 90px; }
+
+      .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+      .reveal.visible { opacity: 1; transform: none; }
+
+      @keyframes waPulse {
+        0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
+        70% { box-shadow: 0 0 0 18px rgba(34,197,94,0); }
+        100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+      }
+      #whatsappFloat { animation: waPulse 2.2s infinite; }
+
+      @keyframes marquee { to { transform: translateX(-50%); } }
+      .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+
+      .faq-item .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+      .faq-item.open .faq-a { max-height: 320px; }
+      .faq-item .faq-icon { transition: transform .3s ease; }
+      .faq-item.open .faq-icon { transform: rotate(45deg); }
+    </style>
   </head>
 
   <body
@@ -23,7 +46,7 @@
     style="font-family: &quot;Poppins&quot;, sans-serif"
   >
     <!-- NAVBAR -->
-    <header class=" bg-white/80 backdrop-blur border-b z-50">
+    <header class="sticky top-0 bg-white/80 backdrop-blur border-b z-50">
       <div
         class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"
       >
@@ -68,6 +91,11 @@
       </div>
     </section>
 
+    <!-- MARQUEE -->
+    <div id="marquee" class="hidden overflow-hidden bg-gray-900 py-3.5">
+      <div id="marqueeTrack" class="marquee-track"></div>
+    </div>
+
     <!-- SERVICIOS -->
     <section id="servicesSection" class="py-20 bg-gray-50 text-center">
       <h3 class="text-3xl font-semibold mb-12">Nuestros Servicios</h3>
@@ -81,6 +109,13 @@
     <!-- STATS -->
     <section id="statsSection" class="hidden py-14 bg-gray-50">
       <div id="statsGrid" class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-6 text-center"></div>
+    </section>
+
+    <!-- POR QUÉ ELEGIRNOS -->
+    <section id="featuresSection" class="hidden py-20 bg-white text-center">
+      <h3 class="text-3xl font-semibold mb-4">¿Por qué elegirnos?</h3>
+      <p class="text-gray-500 mb-12 max-w-xl mx-auto">Lo que nos diferencia de la competencia</p>
+      <div id="featuresGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-6"></div>
     </section>
 
     <!-- PLANES / PRECIOS -->
@@ -120,6 +155,13 @@
 
       <div id="testimonials" class="max-w-3xl mx-auto space-y-6 text-gray-600">
       </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqSection" class="hidden py-20 bg-gray-50 text-center">
+      <h3 class="text-3xl font-semibold mb-4">Preguntas frecuentes</h3>
+      <p class="text-gray-500 mb-12">Resolvemos tus dudas antes de escribirnos</p>
+      <div id="faqList" class="max-w-3xl mx-auto px-6 space-y-4 text-left"></div>
     </section>
 
     <!-- CTA -->
