@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo del plan Web Premium de Dorbyte: blog, citas en línea y secciones ilimitadas.">
+<title>Studio Glow — Demo Web Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<style>body{font-family:'Poppins',sans-serif}html{scroll-behavior:smooth}.font-serif{font-family:'Playfair Display',serif}</style>
+</head>
+<body class="text-gray-800">
+
+<!-- DEMO PLAN: WEB PREMIUM — todo lo del Negocio + blog, citas en línea, más secciones -->
+<div class="bg-purple-700 text-white text-center text-xs font-semibold py-2 px-4">
+  DEMO · Plan Web Premium ($2.200.000) — Blog, citas en línea, galería profesional y cambios ilimitados
+</div>
+
+<header class="bg-white/90 backdrop-blur border-b sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center font-extrabold">S</div>
+      <h1 class="font-bold text-lg font-serif">Studio Glow</h1>
+    </div>
+    <nav class="hidden md:flex gap-6 text-sm text-gray-600">
+      <a href="#servicios" class="hover:text-black">Servicios</a>
+      <a href="#blog" class="hover:text-black">Blog</a>
+      <a href="#citas" class="hover:text-black">Citas</a>
+      <a href="#contacto" class="hover:text-black">Contacto</a>
+    </nav>
+    <a id="waNav" target="_blank" class="bg-purple-700 text-white px-4 py-2 rounded-full text-sm font-semibold">Reservar</a>
+  </div>
+</header>
+
+<section class="relative h-[75vh] flex items-center justify-center text-center text-white"
+  style="background:url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover">
+  <div class="bg-black/50 p-10 rounded-3xl m-4 max-w-2xl">
+    <span class="inline-block bg-white/15 border border-white/25 rounded-full px-4 py-1 text-xs mb-4">studiodemo.com.co</span>
+    <h2 class="text-4xl md:text-6xl font-extrabold font-serif mb-4">Belleza y bienestar</h2>
+    <p class="mb-6 text-lg text-gray-200">Masajes, faciales y rituales spa en el corazón de la ciudad</p>
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">💆 Masajes</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">✨ Faciales</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">🧖 Ritual SPA</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">💅 Manicure</span>
+    </div>
+    <a id="waHero" target="_blank" class="bg-white text-purple-800 px-10 py-3.5 rounded-full font-bold">Agenda tu cita</a>
+  </div>
+</section>
+
+<section id="servicios" class="py-16 max-w-6xl mx-auto px-6">
+  <h3 class="text-3xl font-bold text-center mb-4">Nuestros servicios</h3>
+  <p class="text-center text-gray-500 mb-10">Todo lo que tu piel y tu mente necesitan</p>
+  <div class="grid md:grid-cols-4 gap-6">
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-purple-600"><p class="text-3xl mb-3">💆</p><h4 class="font-semibold mb-1">Masajes</h4><p class="text-gray-500 text-sm">Relajantes y descontracturantes</p><p class="text-purple-700 font-bold mt-3">Desde $60.000</p></div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-purple-600"><p class="text-3xl mb-3">✨</p><h4 class="font-semibold mb-1">Faciales</h4><p class="text-gray-500 text-sm">Limpieza e hidratación</p><p class="text-purple-700 font-bold mt-3">Desde $80.000</p></div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-purple-600"><p class="text-3xl mb-3">🧖</p><h4 class="font-semibold mb-1">Rituales SPA</h4><p class="text-gray-500 text-sm">Experiencias completas</p><p class="text-purple-700 font-bold mt-3">Desde $120.000</p></div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-purple-600"><p class="text-3xl mb-3">💅</p><h4 class="font-semibold mb-1">Manicure</h4><p class="text-gray-500 text-sm">Uñas impecables siempre</p><p class="text-purple-700 font-bold mt-3">Desde $35.000</p></div>
+  </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-6 text-center">
+    <div><p class="text-4xl font-bold text-purple-700">8+</p><p class="text-sm text-gray-500">Años de experiencia</p></div>
+    <div><p class="text-4xl font-bold text-purple-700">5.000+</p><p class="text-sm text-gray-500">Clientes felices</p></div>
+    <div><p class="text-4xl font-bold text-purple-700">15+</p><p class="text-sm text-gray-500">Tratamientos</p></div>
+    <div><p class="text-4xl font-bold text-purple-700">5.0★</p><p class="text-sm text-gray-500">Calificación</p></div>
+  </div>
+</section>
+
+<section id="blog" class="py-16 max-w-6xl mx-auto px-6">
+  <h3 class="text-3xl font-bold text-center mb-10">Blog — Consejos de bienestar</h3>
+  <div class="grid md:grid-cols-3 gap-6">
+    <article class="bg-white rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" class="w-full h-44 object-cover">
+      <div class="p-5"><h4 class="font-semibold mb-2">5 rituales de autocuidado para esta semana</h4><p class="text-sm text-gray-500">Dedica 30 minutos al día a ti...</p></div>
+    </article>
+    <article class="bg-white rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" class="w-full h-44 object-cover">
+      <div class="p-5"><h4 class="font-semibold mb-2">Beneficios del masaje descontracturante</h4><p class="text-sm text-gray-500">Ideal después de jornadas largas...</p></div>
+    </article>
+    <article class="bg-white rounded-2xl shadow-sm overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=600&q=80" class="w-full h-44 object-cover">
+      <div class="p-5"><h4 class="font-semibold mb-2">Rutina facial según tu tipo de piel</h4><p class="text-sm text-gray-500">Mixta, seca o grasa — te contamos...</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="citas" class="py-16 bg-gradient-to-br from-purple-700 to-fuchsia-700 text-white">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold mb-4">Agenda tu cita en línea</h3>
+    <p class="text-purple-100 mb-8">Elige tu tratamiento y horario — confirmación inmediata por WhatsApp</p>
+    <form id="bookingForm" class="bg-white text-gray-800 rounded-2xl p-8 shadow-2xl text-left space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input required placeholder="Tu nombre" class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <input required placeholder="Tu WhatsApp" class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+      </div>
+      <select required class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <option value="">¿Qué tratamiento buscas?</option>
+        <option>Masaje relajante</option>
+        <option>Masaje descontracturante</option>
+        <option>Facial limpieza profunda</option>
+        <option>Ritual spa completo</option>
+        <option>Manicure / Pedicure</option>
+      </select>
+      <button type="submit" class="w-full bg-purple-700 text-white py-3.5 rounded-xl font-semibold hover:bg-purple-800 transition">Solicitar cita por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="contacto" class="py-16 max-w-4xl mx-auto px-6 text-center">
+  <h3 class="text-3xl font-bold mb-6">Contacto</h3>
+  <p class="text-gray-600 mb-2">📍 Calle 10 #5-20, Melgar</p>
+  <p class="text-gray-600 mb-2">📞 (57) 300 123 4567</p>
+  <p class="text-gray-600 mb-2">✉️ contacto@studiodemo.com.co</p>
+  <p class="text-gray-600 mb-8">🕒 Lunes a Domingo 9am - 7pm</p>
+  <iframe class="w-full h-80 rounded-2xl" src="https://maps.google.com/maps?q=Melgar,Tolima&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+</section>
+
+<section class="bg-white py-14 text-center">
+  <h3 class="text-2xl font-bold mb-6">Síguenos</h3>
+  <div class="flex justify-center gap-4">
+    <a href="https://instagram.com" target="_blank" class="bg-pink-500 text-white px-6 py-3 rounded-xl text-sm font-semibold">Instagram</a>
+    <a href="https://facebook.com" target="_blank" class="bg-blue-600 text-white px-6 py-3 rounded-xl text-sm font-semibold">Facebook</a>
+  </div>
+</section>
+
+<footer class="bg-gray-950 text-gray-400 text-center py-6 text-sm">
+  <p>© 2026 Studio Glow · studiodemo.com.co · Página creada por <strong>Dorbyte</strong></p>
+</footer>
+
+<a id="waFloat" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg text-xl hover:scale-110 transition z-50">💬</a>
+<a href="../" class="fixed bottom-6 left-6 bg-gray-900/90 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg z-50">← Volver al catálogo</a>
+
+<script>
+const wa = m => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(m)}`;
+const msg = "Hola, quiero agendar una cita en Studio Glow";
+["waNav","waHero","waFloat"].forEach(id => document.getElementById(id).href = wa(msg));
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const inputs = this.querySelectorAll("input, select");
+  const name = inputs[0].value, phone = inputs[1].value, service = inputs[2].value;
+  const text = `Hola, soy ${name}. Quiero agendar: ${service}. Mi WhatsApp: ${phone}`;
+  window.open(wa(text), "_blank");
+});
+</script>
+</body>
+</html>

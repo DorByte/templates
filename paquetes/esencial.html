@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo del plan Página Esencial de Dorbyte: una sola página para tu negocio.">
+<title>Studio Glow — Demo Página Esencial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<style>body{font-family:'Poppins',sans-serif}</style>
+</head>
+<body class="text-gray-800">
+
+<!-- DEMO PLAN: PÁGINA ESENCIAL — una sola página, scroll único -->
+<div class="bg-amber-500 text-white text-center text-xs font-semibold py-2 px-4">
+  DEMO · Plan Página Esencial ($800.000) — Todo cabe en una sola página
+</div>
+
+<header class="flex justify-between items-center p-5 border-b sticky top-0 bg-white/90 backdrop-blur z-40">
+  <h1 class="font-bold text-lg">Studio Glow</h1>
+  <a id="waNav" target="_blank" class="bg-black text-white px-4 py-2 rounded-full text-sm font-semibold">WhatsApp</a>
+</header>
+
+<section class="relative h-[60vh] flex items-center justify-center text-center text-white"
+  style="background:url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover">
+  <div class="bg-black/50 p-8 rounded-2xl m-4">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Belleza y bienestar</h2>
+    <p class="mb-6 text-lg">Masajes, faciales y rituales spa en el corazón de la ciudad</p>
+    <a id="waHero" target="_blank" class="bg-white text-black px-8 py-3 rounded-full font-bold">Reservar cita</a>
+  </div>
+</section>
+
+<section class="py-16 max-w-5xl mx-auto px-6">
+  <h3 class="text-3xl font-bold text-center mb-10">Nuestros servicios</h3>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">💆</p><h4 class="font-semibold text-lg mb-2">Masajes</h4><p class="text-gray-500 text-sm">Relajantes y descontracturantes</p></div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">✨</p><h4 class="font-semibold text-lg mb-2">Faciales</h4><p class="text-gray-500 text-sm">Limpieza e hidratación profunda</p></div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">🧖</p><h4 class="font-semibold text-lg mb-2">Rituales spa</h4><p class="text-gray-500 text-sm">Experiencias completas de bienestar</p></div>
+  </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-4">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
+  </div>
+</section>
+
+<section class="py-16 max-w-3xl mx-auto px-6 text-center">
+  <h3 class="text-3xl font-bold mb-6">Contáctanos</h3>
+  <p class="text-gray-600 mb-2">📍 Calle 10 #5-20, Melgar</p>
+  <p class="text-gray-600 mb-2">📞 (57) 300 123 4567</p>
+  <p class="text-gray-600 mb-8">🕒 Lunes a Domingo 9am - 7pm</p>
+  <a id="waFinal" target="_blank" class="bg-black text-white px-8 py-3 rounded-full font-semibold">Escríbenos por WhatsApp</a>
+</section>
+
+<footer class="bg-gray-900 text-white text-center py-6 text-sm">
+  <p>© 2026 Studio Glow · Página creada por <strong>Dorbyte</strong></p>
+</footer>
+
+<a id="waFloat" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg text-xl hover:scale-110 transition z-50">💬</a>
+<a href="../" class="fixed bottom-6 left-6 bg-gray-900/90 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg z-50">← Volver al catálogo</a>
+
+<script>
+const wa = m => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(m)}`;
+const msg = "Hola, quiero información sobre la página web";
+["waNav","waHero","waFinal","waFloat"].forEach(id => document.getElementById(id).href = wa(msg));
+</script>
+</body>
+</html>
