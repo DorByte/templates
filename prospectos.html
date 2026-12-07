@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorbyte — Prospectos Melgar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>body{font-family:'Poppins',sans-serif}</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<header class="bg-gray-900 text-white py-6">
+  <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold">🎯 Prospectos — Melgar</h1>
+      <p class="text-gray-400 text-sm">Negocios sin página web propia · uso interno Dorbyte</p>
+    </div>
+    <a href="./" class="bg-white text-gray-900 px-5 py-2 rounded-full text-sm font-semibold">← Catálogo</a>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-10">
+
+  <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"></div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-10 text-sm text-amber-800">
+    <strong>Cómo usar esta lista:</strong> visita el negocio, abre la demo sugerida en tu celular,
+    ofrece hacerles una versión con sus datos. Los que tienen 📞 tienen número registrado —
+    les puedes escribir directo por WhatsApp.
+  </div>
+
+  <div id="groups"></div>
+
+</main>
+
+<script>
+// type: template sugerido | wa: número sin 57 ni + | web: ya tiene página
+const GROUPS = [
+  {
+    title: "🍽️ Restaurantes y cafés", priority: "🔥 Alta", color: "red",
+    items: [
+      { name: "Restaurante Parrilla Mana", note: "Restaurante — menú y domicilios" },
+      { name: "El Buen Sazón", note: "Restaurante típico" },
+      { name: "Sabor Costeño", note: "Comida costeña" },
+      { name: "Café de la Cruz", note: "Cafetería" },
+      { name: "Café Jordan", note: "Cafetería" },
+      { name: "Coffee Cerezo", note: "Cafetería" },
+      { name: "Cómete Esto", note: "Comida rápida" },
+      { name: "Shushi Art", wa: "573112949835", note: "Sushi — solo Instagram y Carta.menu", phone: "3112949835" },
+      { name: "Sabrositas las áreas cuadradas", note: "Comida" },
+      { name: "Fruit Cremas", note: "Postres y helados" },
+      { name: "Las Delicias del Goldo", note: "Repostería" }
+    ]
+  },
+  {
+    title: "🥐 Panaderías y repostería", priority: "🔥 Alta", color: "amber",
+    items: [
+      { name: "Panadería Portales", note: "Panadería" },
+      { name: "Panadería Las Delicias", note: "Panadería" },
+      { name: "El Mundo del Pan", note: "Panadería" },
+      { name: "Rico Pan", note: "Panadería" },
+      { name: "Panadería Antojitos", note: "Panadería" },
+      { name: "D Palos", note: "Confirmar qué vende" }
+    ]
+  },
+  {
+    title: "🏨 Hoteles y hospedaje", priority: "🔥 Alta", color: "cyan",
+    items: [
+      { name: "Hotel Casa Melgar", wa: "573112055394", note: "Solo Booking.com — web propia = reservas directas sin comisión", phone: "3112055394" },
+      { name: "Plaza Real", note: "Apartamentos turísticos — Instagram y Destinia" }
+    ]
+  },
+  {
+    title: "💊 Salud y farmacia", priority: "Alta", color: "emerald",
+    items: [
+      { name: "Droguería Pharmasalud", note: "Droguería — template farmacia" },
+      { name: "La Gran Droguería 1A", note: "Droguería" },
+      { name: "Dental Group", note: "Clínica dental" }
+    ]
+  },
+  {
+    title: "👕 Moda y tecnología", priority: "Media", color: "indigo",
+    items: [
+      { name: "Expormoda", note: "Zapatería — solo Facebook" },
+      { name: "Euro City", note: "Tienda de ropa — solo Instagram" },
+      { name: "Manga Kool", note: "Confirmar qué vende" },
+      { name: "Teo Style", note: "Estilo/barbería — confirmar" },
+      { name: "Caramelo", note: "Confirmar qué vende" },
+      { name: "El Punto de las Marcas", note: "Accesorios/ropa" }
+    ]
+  },
+  {
+    title: "🔧 Talleres y construcción", priority: "Media", color: "orange",
+    items: [
+      { name: "Thor Lada", wa: "573124161687", note: "Lada/taller — tiene número registrado", phone: "3124161687" },
+      { name: "El Desvare", note: "Taller/repuestos" },
+      { name: "Cerámica San Lorenzo", note: "Materiales construcción" },
+      { name: "Degres C&J Cerámicas", note: "Cerámicas" },
+      { name: "Piñeros Construcción", note: "Construcción" },
+      { name: "Nariño Vidrios y Aluminios", note: "Vidrios y aluminio" }
+    ]
+  },
+  {
+    title: "⚖️ Servicios profesionales", priority: "Media", color: "blue",
+    items: [
+      { name: "E&R Abogados", note: "Abogados" },
+      { name: "Ostos y Abogados", note: "Abogados" },
+      { name: "De Tal Corp", note: "Confirmar actividad" },
+      { name: "Lavadero Santander", note: "Lavandería" }
+    ]
+  },
+  {
+    title: "🛒 Supermercados y merca", priority: "Media", color: "green",
+    items: [
+      { name: "Supermercados Cortés", note: "Solo Facebook — domicilios" },
+      { name: "Merca Karlos", wa: "573235736299", note: "Merca — tiene número", phone: "3235736293" },
+      { name: "Gema", note: "Confirmar qué vende" },
+      { name: "Surti Aves 22", note: "Surtidor" },
+      { name: "Sicomoro", wa: "573112866633", note: "Confirmar — parece residencial", phone: "3112866633" },
+      { name: "Ices Distribuidora", note: "Distribuidora de helados" }
+    ]
+  },
+  {
+    title: "✅ Ya tienen web (baja prioridad)", priority: "Baja", color: "gray",
+    items: [
+      { name: "Hielo Sumapaz", web: true, note: "Sitio propio" },
+      { name: "Enercer", web: true, note: "Empresa de energía — portal propio" },
+      { name: "Hotel Diamante", web: true, note: "Web + reservas" },
+      { name: "Casa de Piedra", web: true, note: "Web + LobbyPMS" },
+      { name: "PPC", web: true, note: "Cadena nacional" },
+      { name: "Merca Max", web: true, note: "Solo Wix gratis — se puede mejorar" },
+      { name: "La Pizza.com", web: true, note: "Solo Facebook a pesar del nombre" }
+    ]
+  }
+]
+
+// Sugerencia de template por grupo
+const TEMPLATES = {
+  "🍽️ Restaurantes y cafés": { label: "Restaurante", demo: "./web-template/?type=restaurante" },
+  "🥐 Panaderías y repostería": { label: "Panadería", demo: "./web-template/?type=panaderia" },
+  "🏨 Hoteles y hospedaje": { label: "Hotel", demo: "./web-template/?type=hotel" },
+  "💊 Salud y farmacia": { label: "Farmacia/Dental", demo: "./web-template/?type=farmacia" },
+  "👕 Moda y tecnología": { label: "Ropa/Tecnología", demo: "./web-template/?type=ropa" },
+  "🔧 Talleres y construcción": { label: "Taller/Local", demo: "./web-template/?type=taller" },
+  "⚖️ Servicios profesionales": { label: "Negocio local", demo: "./web-template/?type=restaurante" },
+  "🛒 Supermercados y merca": { label: "Negocio local", demo: "./web-template/?type=local_businesses" },
+  "✅ Ya tienen web (baja prioridad)": { label: "—", demo: "" }
+}
+
+const total = GROUPS.reduce((a, g) => a + g.items.length, 0)
+const withWeb = GROUPS.find(g => g.title.startsWith("✅")).items.length
+const noWeb = total - withWeb
+const withPhone = GROUPS.reduce((a, g) => a + g.items.filter(i => i.wa).length, 0)
+
+const priColors = { "🔥 Alta": "bg-red-100 text-red-700", "Alta": "bg-orange-100 text-orange-700", "Media": "bg-blue-100 text-blue-700", "Baja": "bg-gray-200 text-gray-600" }
+
+document.getElementById("stats").innerHTML = [
+  [total, "Negocios listados", "text-gray-900"],
+  [noWeb, "Sin página web", "text-red-600"],
+  [withWeb, "Ya tienen web", "text-green-600"],
+  [withPhone, "Con teléfono registrado", "text-blue-600"]
+].map(([n, l, c]) => `
+  <div class="bg-white rounded-2xl shadow-sm p-5 text-center">
+    <p class="text-3xl font-extrabold ${c}">${n}</p>
+    <p class="text-xs text-gray-500 mt-1">${l}</p>
+  </div>`).join("")
+
+const waLink = wa => `https://wa.me/57${wa}?text=${encodeURIComponent("Hola, le escribo de Dorbyte. Hacemos páginas web para negocios.")}`
+
+document.getElementById("groups").innerHTML = GROUPS.map(g => {
+  const t = TEMPLATES[g.title] || { label: "", demo: "" }
+  return `
+  <section class="mb-12">
+    <div class="flex flex-wrap items-center gap-3 mb-4">
+      <h2 class="text-xl font-extrabold">${g.title}</h2>
+      <span class="text-xs font-bold px-3 py-1 rounded-full ${priColors[g.priority] || "bg-gray-100"}">${g.priority} · ${g.items.length}</span>
+      ${t.demo ? `<a href="${t.demo}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Demo sugerida: ${t.label} →</a>` : ""}
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${g.items.map(i => `
+        <div class="bg-white rounded-2xl shadow-sm border p-4 flex flex-col">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-bold">${i.name}</h3>
+            ${i.web ? '<span class="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full whitespace-nowrap">tiene web</span>' : ""}
+          </div>
+          <p class="text-xs text-gray-500 mt-1 flex-1">${i.note || ""}</p>
+          <div class="flex gap-2 mt-3">
+            ${i.wa ? `<a href="${waLink(i.wa)}" target="_blank" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-lg font-semibold">📞 WhatsApp</a>` : ""}
+            ${t.demo && !i.web ? `<a href="${t.demo}" target="_blank" class="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg font-semibold">Ver demo</a>` : ""}
+          </div>
+        </div>`).join("")}
+    </div>
+  </section>`
+}).join("")
+</script>
+</body>
+</html>

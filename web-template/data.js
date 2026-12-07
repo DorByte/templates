@@ -482,6 +482,43 @@ faq: [
 {q:"¿Tienen opciones sin azúcar?",a:"Contamos con opciones sin azúcar refinada y opciones veganas."},
 {q:"¿Hacen envíos?",a:"Sí, hacemos entregas a domicilio y despachos para pedidos especiales."}
 ]
+},
+
+hotel:{
+title: "Tu descanso ideal en la ciudad",
+subtitle: "Habitaciones cómodas, desayuno incluido y la mejor ubicación",
+theme: { primary: "#0e7490", secondary: "#22d3ee", font: "'Poppins', sans-serif" },
+badges: ["🛏️ Desayuno incluido","📍 Centro de la ciudad","💬 Reserva por WhatsApp"],
+stats: [
+    {num:"20+",label:"Habitaciones"},
+    {num:"4.5★",label:"Calificación"},
+    {num:"24h",label:"Recepción"},
+    {num:"500+",label:"Huéspedes al año"}
+],
+banner: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80",
+services: [
+    {icon:"🛏️",title:"Habitaciones", detail: "Amplias y equipadas para tu comodidad"},
+    {icon:"🍳",title:"Desayuno incluido", detail: "Buffet continental todas las mañanas"},
+    {icon:"📶",title:"WiFi gratuito", detail: "Internet de alta velocidad en todo el hotel"},
+    {icon:"🚗",title:"Parqueadero", detail: "Estacionamiento seguro para tu vehículo"}
+],
+features: [
+    {icon:"📍",title:"Ubicación privilegiada",desc:"A pocos minutos del centro y zonas comerciales"},
+    {icon:"💬",title:"Reserva directa",desc:"Sin comisiones de intermediarios, mejor precio"},
+    {icon:"🧹",title:"Limpieza diaria",desc:"Habitaciones impecables todos los días"},
+    {icon:"👨‍👩‍👧",title:"Atención familiar",desc:"Un equipo que te recibe como en casa"}
+],
+faq: [
+{q:"¿El desayuno está incluido?",a:"Sí, todas nuestras tarifas incluyen desayuno continental gratuito."},
+{q:"¿Puedo reservar por WhatsApp?",a:"Claro, escríbenos por WhatsApp y confirmamos tu reserva al instante."},
+{q:"¿Tienen parqueadero?",a:"Sí, contamos con parqueadero gratuito para huéspedes."},
+{q:"¿Tienen WiFi?",a:"Sí, WiFi gratuito de alta velocidad en todas las áreas del hotel."}
+],
+gallery: [
+"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80"
+]
 }
 
 }
