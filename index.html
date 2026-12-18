@@ -122,7 +122,7 @@
         <h3 class="text-3xl md:text-4xl font-extrabold text-center mb-4">Precios simples</h3>
         <p class="text-center text-gray-500 mb-12">Un solo pago claro. Sin sorpresas. Mira la demo de cada plan antes de decidir 👇</p>
 
-        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
           <!-- Básico -->
           <div class="bg-white rounded-2xl shadow-sm border p-8 flex flex-col">
             <h4 class="text-xl font-bold mb-2">Página Esencial</h4>
@@ -188,6 +188,31 @@
               👁 Ver demo del plan
             </a>
           </div>
+
+          <!-- Tienda -->
+          <div class="bg-white rounded-2xl shadow-lg border-2 border-green-500 p-8 flex flex-col relative">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-4 py-1 rounded-full">
+              🛒 CON CARRITO
+            </span>
+            <h4 class="text-xl font-bold mb-2">Web Tienda</h4>
+            <p class="text-gray-500 text-sm mb-6">Catálogo con carrito que envía el pedido por WhatsApp.</p>
+            <p class="text-4xl font-extrabold mb-2">$2.000.000</p>
+            <p class="text-sm text-gray-500 mb-6">o renovación $800.000/año</p>
+            <ul class="space-y-3 text-sm text-gray-600 mb-8 flex-1">
+              <li>✔ Todo lo del Web Negocio</li>
+              <li>✔ Catálogo de productos con fotos y precios</li>
+              <li>✔ Carrito de compras → pedido por WhatsApp</li>
+              <li>✔ Categorías y filtros por rubro</li>
+              <li>✔ Tú actualizas productos desde un Excel/Google Sheet</li>
+              <li>✔ Instalable como app en el celular</li>
+            </ul>
+            <a id="waTienda" target="_blank" class="block text-center bg-green-500 text-white py-3 rounded-xl font-semibold hover:bg-green-600 transition">
+              Quiero esta
+            </a>
+            <a href="https://doradostore.github.io/TiendaDorado/" target="_blank" class="block text-center text-sm text-gray-500 hover:text-green-600 mt-3 font-medium">
+              👁 Ver tienda demo en vivo
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -249,6 +274,7 @@
             <option>Página Esencial ($800.000)</option>
             <option>Web Negocio ($1.500.000)</option>
             <option>Web Premium ($2.200.000)</option>
+            <option>Web Tienda ($2.000.000)</option>
             <option>No estoy seguro, quiero asesoría</option>
           </select>
           <textarea id="fMsg" rows="3" placeholder="Cuéntanos sobre tu negocio (opcional)" class="w-full border rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
@@ -438,6 +464,7 @@
       document.getElementById("waBasic").href = wa("Hola, me interesa el paquete Página Esencial ($800.000)")
       document.getElementById("waStandard").href = wa("Hola, me interesa el paquete Web Negocio ($1.500.000)")
       document.getElementById("waPremium").href = wa("Hola, me interesa el paquete Web Premium ($2.200.000)")
+      document.getElementById("waTienda").href = wa("Hola, me interesa el paquete Web Tienda ($2.000.000)")
 
       // FAQ
       const FAQS = [
@@ -446,7 +473,8 @@
         ["¿La página funciona en celular?", "Sí, todos los diseños son 100% responsive: se ven perfectos en celular, tablet y computador."],
         ["¿Qué pasa después del primer año?", "Tu web sigue funcionando. El plan anual ($600.000) incluye hosting, mantenimiento y cambios menores. Sin renovaciones ocultas."],
         ["¿Puedo hacer cambios después?", "Sí. El primer mes incluye cambios ilimitados. Después, cada cambio tiene un costo pequeño o entra en el plan anual."],
-        ["¿Cómo pago?", "50% de anticipo para arrancar y 50% contra entrega de la página terminada."]
+        ["¿Cómo pago?", "50% de anticipo para arrancar y 50% contra entrega de la página terminada."],
+        ["¿Puedo vender productos por la web?", "Sí, con el paquete Web Tienda tus clientes arman su pedido en un carrito y te llega completo por WhatsApp. Tú actualizas productos y precios desde un Excel, sin saber de tecnología."]
       ]
 
       document.getElementById("faqList").innerHTML = FAQS.map(([q, a]) => `
