@@ -113,8 +113,9 @@
           <!-- Básico -->
           <div class="bg-white rounded-2xl shadow-sm border p-8 flex flex-col">
             <h4 class="text-xl font-bold mb-2">Página Esencial</h4>
-            <p class="text-gray-500 text-sm mb-6">Ideal para negocios que solo quieren verse profesionales.</p>
-            <p class="text-4xl font-extrabold mb-6">$800.000</p>
+            <p class="text-gray-500 text-sm mb-4">Ideal para negocios que solo quieren verse profesionales.</p>
+            <p class="text-4xl font-extrabold mb-2">$800.000</p>
+            <p class="text-xs text-gray-400 mb-6">¿Te convence? Después subes a Web Negocio pagando solo la diferencia</p>
             <ul class="space-y-3 text-sm text-gray-600 mb-8 flex-1">
               <li>✔ Diseño de 1 página (hasta 10 bloques)</li>
               <li>✔ Botón de WhatsApp y formulario</li>
@@ -156,16 +157,21 @@
             </a>
           </div>
 
-          <!-- Premium -->
-          <div class="bg-white rounded-2xl shadow-sm border p-8 flex flex-col">
-            <h4 class="text-xl font-bold mb-2">Web Premium</h4>
-            <p class="text-gray-500 text-sm mb-6">Para negocios que quieren destacar al máximo.</p>
-            <p class="text-4xl font-extrabold mb-6">$2.200.000</p>
+          <!-- Premium / Citas -->
+          <div class="bg-white rounded-2xl shadow-sm border p-8 flex flex-col relative">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 text-white text-xs font-bold px-4 py-1 rounded-full">
+              📅 RESERVAS EN LÍNEA
+            </span>
+            <h4 class="text-xl font-bold mb-2">Web Citas</h4>
+            <p class="text-gray-500 text-sm mb-6">Para negocios que viven de agenda: citas, reservas y consultas.</p>
+            <p class="text-4xl font-extrabold mb-2">$2.500.000</p>
+            <p class="text-sm text-gray-500 mb-6">o renovación $800.000/año</p>
             <ul class="space-y-3 text-sm text-gray-600 mb-8 flex-1">
               <li>✔ Todo lo del Web Negocio</li>
-              <li>✔ Blog, galería y más secciones</li>
-              <li>✔ Agendamiento de citas en línea</li>
-              <li>✔ Logo y textos a medida</li>
+              <li>✔ Agenda de citas en línea (fecha, hora, tratamiento)</li>
+              <li>✔ Confirmación automática por WhatsApp</li>
+              <li>✔ Sección de equipo y especialistas</li>
+              <li>✔ Blog, galería profesional y testimonios</li>
               <li>✔ Cambios ilimitados (mes 1)</li>
             </ul>
             <a id="waPremium" target="_blank" class="block text-center bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition">
@@ -208,8 +214,8 @@
             </span>
             <h4 class="text-xl font-bold mb-2">Tienda Pro</h4>
             <p class="text-gray-500 text-sm mb-6">WordPress + WooCommerce. Carrito real con pagos en línea.</p>
-            <p class="text-4xl font-extrabold mb-2">$3.500.000</p>
-            <p class="text-sm text-gray-500 mb-6">o renovación $1.200.000/año</p>
+            <p class="text-4xl font-extrabold mb-2">Cotización</p>
+            <p class="text-sm text-gray-500 mb-6">Precio según alcance — hosting y pasarela aparte</p>
             <ul class="space-y-3 text-sm text-gray-600 mb-8 flex-1">
               <li>✔ Todo lo del Web Tienda</li>
               <li>✔ Carrito de compras real con pasarela de pagos (Nequi, PSE, tarjetas)</li>
@@ -286,7 +292,7 @@
             <option value="">¿Qué paquete te interesa?</option>
             <option>Página Esencial ($800.000)</option>
             <option>Web Negocio ($1.500.000)</option>
-            <option>Web Premium ($2.200.000)</option>
+            <option>Web Citas ($2.500.000)</option>
             <option>Web Tienda ($2.400.000)</option>
             <option>No estoy seguro, quiero asesoría</option>
           </select>
@@ -484,9 +490,9 @@
       // WhatsApp por paquete
       document.getElementById("waBasic").href = wa("Hola, me interesa el paquete Página Esencial ($800.000)")
       document.getElementById("waStandard").href = wa("Hola, me interesa el paquete Web Negocio ($1.500.000)")
-      document.getElementById("waPremium").href = wa("Hola, me interesa el paquete Web Premium ($2.200.000)")
+      document.getElementById("waPremium").href = wa("Hola, me interesa el paquete Web Citas ($2.500.000)")
       document.getElementById("waTienda").href = wa("Hola, me interesa el paquete Web Tienda ($2.400.000)")
-      document.getElementById("waTiendaPro").href = wa("Hola, me interesa el paquete Tienda Pro WordPress ($3.500.000)")
+      document.getElementById("waTiendaPro").href = wa("Hola, quiero cotización para Tienda Pro con pagos en línea")
 
       // FAQ
       const FAQS = [
