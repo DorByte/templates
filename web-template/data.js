@@ -519,6 +519,44 @@ gallery: [
 "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80",
 "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80"
 ]
+},
+
+profesional:{
+title: "Excelencia profesional a tu servicio",
+subtitle: "Asesoría experta con trayectoria, ética y resultados comprobados",
+theme: { primary: "#1e3a8a", secondary: "#3b82f6", font: "'Playfair Display', serif" },
+badges: ["⚖️ Atención confidencial","📅 Citas presenciales y virtuales","💼 Trayectoria comprobada"],
+stats: [
+    {num:"15+",label:"Años de experiencia"},
+    {num:"500+",label:"Casos resueltos"},
+    {num:"98%",label:"Clientes satisfechos"},
+    {num:"24h",label:"Respuesta garantizada"}
+],
+banner: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80",
+services: [
+    {icon:"⚖️",title:"Consultoría especializada", detail: "Asesoría experta en tu área"},
+    {icon:"📋",title:"Gestión de trámites", detail: "Documentación y procesos sin complicaciones"},
+    {icon:"🤝",title:"Representación legal", detail: "Acompañamiento en procesos judiciales"},
+    {icon:"💼",title:"Asesoría empresarial", detail: "Soluciones estratégicas para tu negocio"}
+],
+features: [
+    {icon:"🎓",title:"Formación certificada",desc:"Títulos y certificaciones verificables"},
+    {icon:"🔒",title:"Confidencialidad total",desc:"Tu información está protegida siempre"},
+    {icon:"📊",title:"Resultados medibles",desc:"Cada caso con objetivos claros"},
+    {icon:"💬",title:"Comunicación directa",desc:"Atención personalizada por WhatsApp"}
+],
+faq: [
+{q:"¿Cómo agendo una consulta?",a:"Escríbenos por WhatsApp o usa el botón de contacto. Coordinamos una cita presencial o virtual según tu preferencia."},
+{q:"¿Atienden casos fuera de la ciudad?",a:"Sí, ofrecemos atención virtual para clientes de cualquier parte del país y representamos procesos a nivel nacional."},
+{q:"¿La primera consulta tiene costo?",a:"La primera valoración tiene un costo que se descuenta del servicio si decides continuar con nosotros."},
+{q:"¿Manejan urgencias?",a:"Para casos urgentes escríbenos directamente por WhatsApp indicando que es una emergencia."}
+],
+gallery: [
+"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
+]
 }
 
 }
