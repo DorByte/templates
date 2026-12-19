@@ -8,65 +8,189 @@
 <link rel="stylesheet" href="../assets/tailwind.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <script src="../config.js"></script>
-<style>body{font-family:'Poppins',sans-serif}</style>
+<style>
+body{font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-float{animation:pulse 2s infinite}
+</style>
 </head>
 <body class="text-gray-800">
 
 <!-- DEMO PLAN: PÁGINA ESENCIAL — una sola página, scroll único -->
 <div class="bg-amber-500 text-white text-center text-xs font-semibold py-2 px-4">
-  DEMO · Plan Página Esencial ($800.000) — Todo cabe en una sola página
+  DEMO · Plan Página Esencial ($800.000) — Todo cabe en una sola página, sin perder nada
 </div>
 
 <header class="flex justify-between items-center p-5 border-b sticky top-0 bg-white/90 backdrop-blur z-40">
-  <h1 class="font-bold text-lg">Studio Glow</h1>
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center font-extrabold">S</div>
+    <h1 class="font-bold text-lg">Studio Glow</h1>
+  </div>
+  <nav class="hidden md:flex gap-6 text-sm text-gray-600">
+    <a href="#servicios" class="hover:text-black">Servicios</a>
+    <a href="#nosotros" class="hover:text-black">Nosotros</a>
+    <a href="#contacto" class="hover:text-black">Contacto</a>
+  </nav>
   <a id="waNav" target="_blank" class="bg-black text-white px-4 py-2 rounded-full text-sm font-semibold">WhatsApp</a>
 </header>
 
-<section class="relative h-[60vh] flex items-center justify-center text-center text-white"
-  style="background:url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover">
-  <div class="bg-black/50 p-8 rounded-2xl m-4">
-    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Belleza y bienestar</h2>
-    <p class="mb-6 text-lg">Masajes, faciales y rituales spa en el corazón de la ciudad</p>
-    <a id="waHero" target="_blank" class="bg-white text-black px-8 py-3 rounded-full font-bold">Reservar cita</a>
+<section class="relative min-h-[85vh] flex items-center justify-center text-center text-white"
+  style="background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover">
+  <div class="p-8 max-w-3xl m-4">
+    <span class="inline-block bg-white/15 border border-white/25 rounded-full px-4 py-1 text-xs mb-5">✨ Spa & Bienestar · Melgar</span>
+    <h2 class="text-4xl md:text-6xl font-extrabold mb-5 leading-tight">Belleza y bienestar<br>en un solo lugar</h2>
+    <p class="mb-4 text-lg text-gray-200">Masajes, faciales y rituales que te devuelven la calma y la energía</p>
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">💆 Masajes</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">✨ Faciales</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">🧖 Rituales</span>
+      <span class="bg-white/10 border border-white/25 text-xs px-3 py-1 rounded-full">💅 Uñas</span>
+    </div>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a id="waHero" target="_blank" class="bg-white text-black px-8 py-3 rounded-full font-bold">Reservar cita</a>
+      <a href="#servicios" class="border border-white/50 text-white px-8 py-3 rounded-full font-semibold">Ver servicios</a>
+    </div>
   </div>
 </section>
 
-<section class="py-16 max-w-5xl mx-auto px-6">
-  <h3 class="text-3xl font-bold text-center mb-10">Nuestros servicios</h3>
+<section class="py-8 bg-white border-b">
+  <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+    <div><p class="text-2xl font-bold text-rose-600">8+ años</p><p class="text-xs text-gray-500">de experiencia</p></div>
+    <div><p class="text-2xl font-bold text-rose-600">5.000+</p><p class="text-xs text-gray-500">clientes felices</p></div>
+    <div><p class="text-2xl font-bold text-rose-600">15+</p><p class="text-xs text-gray-500">tratamientos</p></div>
+    <div><p class="text-2xl font-bold text-rose-600">5.0★</p><p class="text-xs text-gray-500">en Google</p></div>
+  </div>
+</section>
+
+<section id="servicios" class="py-16 max-w-5xl mx-auto px-6 fade">
+  <h3 class="text-3xl font-bold text-center mb-3">Nuestros servicios</h3>
+  <p class="text-center text-gray-500 mb-10">Precios claros, atención personalizada</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-amber-500 hover:shadow-md transition">
+      <p class="text-3xl mb-3">💆</p><h4 class="font-semibold text-lg mb-1">Masajes</h4>
+      <p class="text-gray-500 text-sm mb-3">Relajantes, descontracturantes y holísticos</p>
+      <p class="text-amber-600 font-bold">Desde $60.000</p>
+    </div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-amber-500 hover:shadow-md transition">
+      <p class="text-3xl mb-3">✨</p><h4 class="font-semibold text-lg mb-1">Faciales</h4>
+      <p class="text-gray-500 text-sm mb-3">Limpieza, hidratación y anti-edad</p>
+      <p class="text-amber-600 font-bold">Desde $80.000</p>
+    </div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-amber-500 hover:shadow-md transition">
+      <p class="text-3xl mb-3">🧖</p><h4 class="font-semibold text-lg mb-1">Rituales spa</h4>
+      <p class="text-gray-500 text-sm mb-3">Experiencias completas de bienestar</p>
+      <p class="text-amber-600 font-bold">Desde $120.000</p>
+    </div>
+    <div class="p-6 bg-white rounded-2xl shadow-sm border-t-4 border-amber-500 hover:shadow-md transition">
+      <p class="text-3xl mb-3">💅</p><h4 class="font-semibold text-lg mb-1">Uñas y cejas</h4>
+      <p class="text-gray-500 text-sm mb-3">Manicure, pedicure y diseño de cejas</p>
+      <p class="text-amber-600 font-bold">Desde $35.000</p>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" class="py-16 bg-amber-50 fade">
+  <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h3 class="text-3xl font-bold mb-4">¿Por qué elegirnos?</h3>
+      <p class="text-gray-600 mb-6">Somos un espacio pensado para que te desconectes del ritmo diario. Productos naturales, terapeutas certificadas y un ambiente que te hace sentir en casa.</p>
+      <ul class="space-y-3 text-sm">
+        <li class="flex gap-3"><span class="text-amber-500 font-bold">✓</span> Productos 100% naturales y de origen responsable</li>
+        <li class="flex gap-3"><span class="text-amber-500 font-bold">✓</span> Terapeutas certificadas con años de experiencia</li>
+        <li class="flex gap-3"><span class="text-amber-500 font-bold">✓</span> Agenda tu cita en minutos por WhatsApp</li>
+        <li class="flex gap-3"><span class="text-amber-500 font-bold">✓</span> Ambiente privado y garantizado de confidencialidad</li>
+      </ul>
+      <a id="waNosotros" target="_blank" class="inline-block mt-6 bg-black text-white px-6 py-3 rounded-full font-semibold text-sm">Quiero una cita</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-48 w-full object-cover">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-48 w-full object-cover mt-8">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-48 w-full object-cover">
+      <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-48 w-full object-cover mt-8">
+    </div>
+  </div>
+</section>
+
+<section class="py-16 max-w-5xl mx-auto px-6 fade">
+  <h3 class="text-3xl font-bold text-center mb-10">Lo que dicen nuestros clientes</h3>
   <div class="grid md:grid-cols-3 gap-6">
-    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">💆</p><h4 class="font-semibold text-lg mb-2">Masajes</h4><p class="text-gray-500 text-sm">Relajantes y descontracturantes</p></div>
-    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">✨</p><h4 class="font-semibold text-lg mb-2">Faciales</h4><p class="text-gray-500 text-sm">Limpieza e hidratación profunda</p></div>
-    <div class="p-6 bg-white rounded-2xl shadow-sm"><p class="text-3xl mb-3">🧖</p><h4 class="font-semibold text-lg mb-2">Rituales spa</h4><p class="text-gray-500 text-sm">Experiencias completas de bienestar</p></div>
+    <div class="bg-white p-6 rounded-2xl shadow-sm">
+      <p class="text-amber-500 mb-3">★★★★★</p>
+      <p class="text-sm text-gray-600 mb-4">"El mejor masaje que me he hecho. Salí renovada y con ganas de volver. La atención por WhatsApp es rapidísima."</p>
+      <p class="font-semibold text-sm">María Fernanda</p>
+      <p class="text-xs text-gray-400">Cliente frecuente</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-sm">
+      <p class="text-amber-500 mb-3">★★★★★</p>
+      <p class="text-sm text-gray-600 mb-4">"Pedí una cita por WhatsApp y me respondieron en minutos. El lugar es precioso y se siente muy profesional."</p>
+      <p class="font-semibold text-sm">Carolina R.</p>
+      <p class="text-xs text-gray-400">Ritual spa</p>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-sm">
+      <p class="text-amber-500 mb-3">★★★★★</p>
+      <p class="text-sm text-gray-600 mb-4">"Llevo un año viniendo a mis faciales y la diferencia en mi piel es notoria. 100% recomendadas."</p>
+      <p class="font-semibold text-sm">Daniela M.</p>
+      <p class="text-xs text-gray-400">Facial mensual</p>
+    </div>
   </div>
 </section>
 
-<section class="py-16 bg-gray-50">
-  <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-4">
-    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
-    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
-    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" class="rounded-2xl h-56 w-full object-cover">
+<section class="py-16 bg-white fade">
+  <div class="max-w-3xl mx-auto px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">Preguntas frecuentes</h3>
+    <div class="space-y-3">
+      <details class="bg-gray-50 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer list-none flex justify-between">¿Cómo agendo una cita?<span class="text-amber-500">+</span></summary>
+        <p class="text-sm text-gray-600 mt-3">Escríbenos por WhatsApp, cuéntanos qué tratamiento buscas y te confirmamos horario en minutos.</p>
+      </details>
+      <details class="bg-gray-50 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer list-none flex justify-between">¿Los productos son naturales?<span class="text-amber-500">+</span></summary>
+        <p class="text-sm text-gray-600 mt-3">Sí, trabajamos con líneas de origen natural y responsable, sin parabenos ni sulfatos.</p>
+      </details>
+      <details class="bg-gray-50 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer list-none flex justify-between">¿Puedo regalar un tratamiento?<span class="text-amber-500">+</span></summary>
+        <p class="text-sm text-gray-600 mt-3">¡Claro! Tenemos bonos de regalo para cualquier tratamiento, escríbenos y te contamos opciones.</p>
+      </details>
+      <details class="bg-gray-50 rounded-xl p-5 group">
+        <summary class="font-semibold cursor-pointer list-none flex justify-between">¿Atienden fines de semana?<span class="text-amber-500">+</span></summary>
+        <p class="text-sm text-gray-600 mt-3">Sí, atendemos lunes a domingo de 9am a 7pm, agenda con anticipación por WhatsApp.</p>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="py-16 max-w-3xl mx-auto px-6 text-center">
-  <h3 class="text-3xl font-bold mb-6">Contáctanos</h3>
-  <p class="text-gray-600 mb-2">📍 Calle 10 #5-20, Melgar</p>
-  <p class="text-gray-600 mb-2">📞 (57) 300 123 4567</p>
-  <p class="text-gray-600 mb-8">🕒 Lunes a Domingo 9am - 7pm</p>
-  <a id="waFinal" target="_blank" class="bg-black text-white px-8 py-3 rounded-full font-semibold">Escríbenos por WhatsApp</a>
+<section id="contacto" class="py-16 bg-amber-50 fade">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold mb-6">Contáctanos</h3>
+    <div class="grid sm:grid-cols-3 gap-4 mb-8 text-sm">
+      <div class="bg-white rounded-xl p-4 shadow-sm"><p class="font-semibold mb-1">📍 Ubicación</p><p class="text-gray-500">Calle 10 #5-20, Melgar</p></div>
+      <div class="bg-white rounded-xl p-4 shadow-sm"><p class="font-semibold mb-1">📞 Teléfono</p><p class="text-gray-500">(57) 300 123 4567</p></div>
+      <div class="bg-white rounded-xl p-4 shadow-sm"><p class="font-semibold mb-1">🕒 Horario</p><p class="text-gray-500">Lun - Dom · 9am a 7pm</p></div>
+    </div>
+    <a id="waFinal" target="_blank" class="bg-black text-white px-8 py-3 rounded-full font-semibold">Escríbenos por WhatsApp</a>
+  </div>
 </section>
 
 <footer class="bg-gray-900 text-white text-center py-6 text-sm">
   <p>© 2026 Studio Glow · Página creada por <strong>Dorbyte</strong></p>
 </footer>
 
-<a id="waFloat" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg text-xl hover:scale-110 transition z-50">💬</a>
+<a id="waFloat" target="_blank" class="wa-float fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg text-xl hover:scale-110 transition z-50">💬</a>
 <a href="../" class="fixed bottom-6 left-6 bg-gray-900/90 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg z-50">← Volver al catálogo</a>
 
 <script>
 const wa = m => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(m)}`;
 const msg = "Hola, quiero información sobre la página web";
-["waNav","waHero","waFinal","waFloat"].forEach(id => document.getElementById(id).href = wa(msg));
+["waNav","waHero","waNosotros","waFinal","waFloat"].forEach(id => document.getElementById(id).href = wa(msg));
+
+// Animación fade-in al hacer scroll
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+}), {threshold: .12});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
