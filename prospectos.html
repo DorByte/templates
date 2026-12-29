@@ -26,9 +26,10 @@
   <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"></div>
 
   <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-10 text-sm text-amber-800">
-    <strong>Cómo usar esta lista:</strong> visita el negocio, abre la demo sugerida en tu celular,
+    <strong>Cómo usar esta lista:</strong> cada tarjeta muestra dirección y barrio — toca
+    "cómo llegar" para abrir Google Maps. Visita el negocio, abre la demo sugerida en tu celular,
     ofrece hacerles una versión con sus datos. Los que tienen 📞 tienen número registrado —
-    les puedes escribir directo por WhatsApp.
+    puedes escribirles directo por WhatsApp antes o después de visitar.
   </div>
 
   <div id="groups"></div>
@@ -43,95 +44,95 @@ const GROUPS = [
     items: [
       { name: "Restaurante Parrilla Mana", note: "Restaurante — menú y domicilios" },
       { name: "El Buen Sazón", note: "Restaurante típico" },
-      { name: "Sabor Costeño", note: "Comida costeña" },
+      { name: "Sabor Costeño", note: "Comida costeña — matrícula cancelada 2018, verificar si sigue" },
       { name: "Café de la Cruz", note: "Cafetería" },
-      { name: "Café Jordan", note: "Cafetería" },
-      { name: "Coffee Cerezo", note: "Cafetería" },
+      { name: "Café Jordan", addr: "Cl. 7 #22-64", barrio: "Centro", wa: "573123647890", note: "Cafetería", phone: "3123647890" },
+      { name: "Coffee Cerezo", addr: "Cl. 7 #20-42", barrio: "Centro", wa: "573102717907", note: "Cafetería", phone: "3102717907" },
       { name: "Cómete Esto", note: "Comida rápida" },
-      { name: "Shushi Art", wa: "573112949835", note: "Sushi — solo Instagram y Carta.menu", phone: "3112949835" },
-      { name: "Sabrositas las áreas cuadradas", note: "Comida" },
-      { name: "Fruit Cremas", note: "Postres y helados" },
-      { name: "Las Delicias del Goldo", note: "Repostería" }
+      { name: "Shushi Art", addr: "Cl. 4 #43", barrio: "Centro", wa: "573112949835", note: "Sushi — solo Instagram y Carta.menu", phone: "3112949835" },
+      { name: "Sabrositas (arepas cuadradas)", addr: "Cl. 7 #27-25", barrio: "Centro", wa: "573118644698", note: "Arepas — distribuidor autorizado", phone: "3118644698" },
+      { name: "Fruit Cremas", addr: "Cl. 7 #21-58", barrio: "Centro", wa: "573228758186", note: "Postres y helados", phone: "3228758186" },
+      { name: "Las Delicias del Goldo", addr: "Cra. 7 #20-46 Local 3", barrio: "Centro", wa: "573134789786", note: "Repostería", phone: "3134789786" }
     ]
   },
   {
     title: "🥐 Panaderías y repostería", priority: "🔥 Alta", color: "amber",
     items: [
       { name: "Panadería Portales", note: "Panadería" },
-      { name: "Panadería Las Delicias", note: "Panadería" },
-      { name: "El Mundo del Pan", note: "Panadería" },
-      { name: "Rico Pan", note: "Panadería" },
-      { name: "Panadería Antojitos", note: "Panadería" },
-      { name: "D Palos", note: "Confirmar qué vende" }
+      { name: "Panadería Las Delicias", addr: "Cra. 7D #114 (vía Melgar-Icononzo)", note: "Panadería" },
+      { name: "El Mundo del Pan", addr: "Cl. 7 #26-56", barrio: "Centro", wa: "573112082813", note: "Panadería", phone: "3112082813" },
+      { name: "Rico Pan", addr: "Cl. 7 #25-57", barrio: "Centro", wa: "573132820191", note: "Panadería", phone: "3132820191" },
+      { name: "Panadería Antojitos", addr: "Cra. 7 #23-07", barrio: "Centro", wa: "573207449995", note: "Panadería", phone: "3207448995" },
+      { name: "D Palos", addr: "Cl. 7 #25-47 (Plaza Principal)", barrio: "Centro", wa: "573223676039", note: "Comercio en plaza", phone: "3223676039" }
     ]
   },
   {
     title: "🏨 Hoteles y hospedaje", priority: "🔥 Alta", color: "cyan",
     items: [
-      { name: "Hotel Casa Melgar", wa: "573112055394", note: "Solo Booking.com — web propia = reservas directas sin comisión", phone: "3112055394" },
-      { name: "Plaza Real", note: "Apartamentos turísticos — Instagram y Destinia" }
+      { name: "Hotel Casa Melgar", addr: "Cl. 4 #33-28", barrio: "Centro", wa: "573112055394", note: "Solo Booking.com — web propia = reservas directas sin comisión", phone: "3112055394" },
+      { name: "Plaza Real", addr: "Cl. 7 #27-38", barrio: "Centro", wa: "573227871709", note: "Apartamentos turísticos — Instagram y Destinia", phone: "3227871709" }
     ]
   },
   {
     title: "💊 Salud y farmacia", priority: "Alta", color: "emerald",
     items: [
-      { name: "Droguería Pharmasalud", note: "Droguería — template farmacia" },
-      { name: "La Gran Droguería 1A", note: "Droguería" },
-      { name: "Dental Group", note: "Clínica dental" }
+      { name: "Droguería Pharmasalud", addr: "Cl. 4 #39-20", note: "Droguería — template farmacia" },
+      { name: "La Gran Droguería 1A", addr: "Cl. 7 #29-24 Local 1", barrio: "Centro", wa: "576082454978", note: "Droguería", phone: "6082454978" },
+      { name: "Dental Group", note: "Clínica dental — buscar en Maps" }
     ]
   },
   {
     title: "👕 Moda y tecnología", priority: "Media", color: "indigo",
     items: [
-      { name: "Expormoda", note: "Zapatería — solo Facebook" },
+      { name: "Expormoda", addr: "Cl. 7 #21-73", barrio: "Centro", wa: "573219875505", note: "Zapatería — solo Facebook", phone: "3219875505" },
       { name: "Euro City", note: "Tienda de ropa — solo Instagram" },
-      { name: "Manga Kool", note: "Confirmar qué vende" },
-      { name: "Teo Style", note: "Estilo/barbería — confirmar" },
-      { name: "Caramelo", note: "Confirmar qué vende" },
-      { name: "El Punto de las Marcas", note: "Accesorios/ropa" }
+      { name: "Manga Kool", addr: "Cl. 7 #27-39", barrio: "Centro", note: "Confirmar qué vende" },
+      { name: "Teo Style", addr: "Cl. 7 #27-23 Local 2", barrio: "Centro", wa: "573124175755", note: "Estilo/barbería", phone: "3124175755" },
+      { name: "Caramelo", addr: "Cl. 7 #23-26", barrio: "Centro", wa: "573227014655", note: "Comercio centro", phone: "3227014655" },
+      { name: "El Punto de las Marcas", addr: "Cl. 7 #21-02", barrio: "Centro", wa: "576082454954", note: "Accesorios/ropa", phone: "6082454954" }
     ]
   },
   {
     title: "🔧 Talleres y construcción", priority: "Media", color: "orange",
     items: [
       { name: "Thor Lada", wa: "573124161687", note: "Lada/taller — tiene número registrado", phone: "3124161687" },
-      { name: "El Desvare", note: "Taller/repuestos" },
-      { name: "Cerámica San Lorenzo", note: "Materiales construcción" },
-      { name: "Degres C&J Cerámicas", note: "Cerámicas" },
-      { name: "Piñeros Construcción", note: "Construcción" },
-      { name: "Nariño Vidrios y Aluminios", note: "Vidrios y aluminio" }
+      { name: "El Desvare", addr: "Cra. 25 #7-19", barrio: "Centro", wa: "573123320314", note: "Taller/repuestos", phone: "3123320314" },
+      { name: "Cerámica San Lorenzo", note: "La sede encontrada es en Soacha — verificar si hay local en Melgar" },
+      { name: "Degres C&J Cerámicas", addr: "Cl. 4 #46-42 Local 3", barrio: "Sicomoro", wa: "573166654091", note: "Cerámicas", phone: "3166654091" },
+      { name: "Piñeros Construcción", note: "Construcción — posiblemente Cra. 26 #9-151, verificar" },
+      { name: "Nariño Vidrios y Aluminios", note: "Vidrios y aluminio — hay "Vidrios y Aluminios Sicomoro" en Cl. 7 #31-51, confirmar" }
     ]
   },
   {
     title: "⚖️ Servicios profesionales", priority: "Media", color: "blue",
     items: [
-      { name: "E&R Abogados", note: "Abogados" },
-      { name: "Ostos y Abogados", note: "Abogados" },
+      { name: "E&R Abogados", addr: "Cra. 30 #4-69 (frente Notaría Única)", barrio: "Centro", wa: "573102502682", note: "Abogados — ⭐ cliente ideal tipo profesional", phone: "3102502682" },
+      { name: "Ostos y Abogados", addr: "Cra. 24 #6-42 Local 6", barrio: "Centro", note: "Abogados — ⭐ cliente ideal tipo profesional" },
       { name: "De Tal Corp", note: "Confirmar actividad" },
-      { name: "Lavadero Santander", note: "Lavandería" }
+      { name: "Lavadero Santander", addr: "Cra. 30 #5-5", barrio: "Sicomoro", wa: "573161287593", note: "Lavandería", phone: "3161287593" }
     ]
   },
   {
     title: "🛒 Supermercados y merca", priority: "Media", color: "green",
     items: [
-      { name: "Supermercados Cortés", note: "Solo Facebook — domicilios" },
+      { name: "Supermercados Cortés", addr: "Cl. 5 #24-21", barrio: "Centro", note: "Solo Facebook — domicilios" },
       { name: "Merca Karlos", wa: "573235736299", note: "Merca — tiene número", phone: "3235736293" },
-      { name: "Gema", note: "Confirmar qué vende" },
-      { name: "Surti Aves 22", note: "Surtidor" },
-      { name: "Sicomoro", wa: "573112866633", note: "Confirmar — parece residencial", phone: "3112866633" },
+      { name: "Gema", addr: "Cl. 8 #23-13", barrio: "Centro", wa: "573104635441", note: "Óptica Gema Family", phone: "3104635441" },
+      { name: "Surti Aves 22", note: "Surtidor — la única sede encontrada es en El Espinal, verificar" },
+      { name: "Sicomoro", addr: "Cl. 5 #35-36", barrio: "Sicomoro", wa: "573134822427", note: "Supermercado Mayorista Sicomoro", phone: "3134822427" },
       { name: "Ices Distribuidora", note: "Distribuidora de helados" }
     ]
   },
   {
     title: "✅ Ya tienen web (baja prioridad)", priority: "Baja", color: "gray",
     items: [
-      { name: "Hielo Sumapaz", web: true, note: "Sitio propio" },
-      { name: "Enercer", web: true, note: "Empresa de energía — portal propio" },
-      { name: "Hotel Diamante", web: true, note: "Web + reservas" },
-      { name: "Casa de Piedra", web: true, note: "Web + LobbyPMS" },
-      { name: "PPC", web: true, note: "Cadena nacional" },
-      { name: "Merca Max", web: true, note: "Solo Wix gratis — se puede mejorar" },
-      { name: "La Pizza.com", web: true, note: "Solo Facebook a pesar del nombre" }
+      { name: "Hielo Sumapaz", addr: "Cl. 5 #46-102 Local 4", barrio: "Balcones de Sicomoro", web: true, note: "Sitio propio" },
+      { name: "Enercer", note: "Empresa de energía — solo llega a veredas, no es prospecto local" },
+      { name: "Hotel Diamante", addr: "Cl. 7 #21-51", barrio: "Centro", web: true, note: "Web + reservas" },
+      { name: "Casa de Piedra", addr: "Cra. 28 #6-29", barrio: "Centro", web: true, note: "Web + LobbyPMS" },
+      { name: "PPC", addr: "Cl. 7 #69", barrio: "Centro", web: true, note: "Cadena nacional" },
+      { name: "Merca Max", addr: "Cl. 7 #23-43", barrio: "Centro", wa: "573008646569", web: true, note: "Solo Wix gratis — se puede mejorar", phone: "3008646569" },
+      { name: "La Pizza.com", addr: "Cra. 24 #6-12 / Cl. 7 #29-11 L-2", barrio: "Centro", wa: "573134869979", web: true, note: "Solo Facebook a pesar del nombre", phone: "3134869979" }
     ]
   }
 ]
@@ -167,7 +168,7 @@ document.getElementById("stats").innerHTML = [
     <p class="text-xs text-gray-500 mt-1">${l}</p>
   </div>`).join("")
 
-const waLink = wa => `https://wa.me/57${wa}?text=${encodeURIComponent("Hola, le escribo de Dorbyte. Hacemos páginas web para negocios.")}`
+const waLink = wa => `https://wa.me/${wa}?text=${encodeURIComponent("Hola, le escribo de Dorbyte. Hacemos páginas web para negocios.")}`
 
 document.getElementById("groups").innerHTML = GROUPS.map(g => {
   const t = TEMPLATES[g.title] || { label: "", demo: "" }
@@ -185,6 +186,8 @@ document.getElementById("groups").innerHTML = GROUPS.map(g => {
             <h3 class="font-bold">${i.name}</h3>
             ${i.web ? '<span class="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full whitespace-nowrap">tiene web</span>' : ""}
           </div>
+          ${i.addr || i.barrio ? `
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.name + " Melgar Tolima")}" target="_blank" class="text-xs text-blue-500 hover:underline mt-1">📍 ${[i.addr, i.barrio].filter(Boolean).join(" · ")} · cómo llegar</a>` : ""}
           <p class="text-xs text-gray-500 mt-1 flex-1">${i.note || ""}</p>
           <div class="flex gap-2 mt-3">
             ${i.wa ? `<a href="${waLink(i.wa)}" target="_blank" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-lg font-semibold">📞 WhatsApp</a>` : ""}
