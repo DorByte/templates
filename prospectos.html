@@ -11,13 +11,34 @@
 </head>
 <body class="bg-gray-50 text-gray-800">
 
+<!-- 🔒 Bloqueo por PIN -->
+<div id="lockScreen" class="fixed inset-0 bg-gray-900 z-[100] flex items-center justify-center p-6">
+  <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
+    <p class="text-3xl mb-2">🔒</p>
+    <h2 class="font-extrabold text-lg mb-1">Panel interno Dorbyte</h2>
+    <p id="lockHint" class="text-xs text-gray-500 mb-4">Ingresa tu PIN de 4 dígitos</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      class="w-full border-2 rounded-xl px-4 py-3 text-center text-2xl tracking-[0.5em] font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+    <p id="pinError" class="text-xs text-red-500 mt-2 h-4"></p>
+    <button id="pinBtn" class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold mt-2">Entrar</button>
+    <button id="pinReset" class="text-xs text-gray-400 mt-3 hover:text-gray-600 hidden">¿Olvidaste el PIN? Restablecer</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
 <header class="bg-gray-900 text-white py-6">
   <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
     <div>
       <h1 class="text-2xl font-extrabold">🎯 Prospectos — Melgar</h1>
       <p class="text-gray-400 text-sm">Negocios sin página web propia · uso interno Dorbyte</p>
     </div>
-    <a href="./" class="bg-white text-gray-900 px-5 py-2 rounded-full text-sm font-semibold">← Catálogo</a>
+    <div class="flex flex-wrap gap-2">
+      <button id="btnExport" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">⬇ Respaldo</button>
+      <button id="btnImport" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">⬆ Restaurar</button>
+      <input id="importFile" type="file" accept=".json" class="hidden">
+      <button id="btnPin" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">🔑 PIN</button>
+      <a href="./" class="bg-white text-gray-900 px-5 py-2 rounded-full text-sm font-semibold">← Catálogo</a>
+    </div>
   </div>
 </header>
 
@@ -32,8 +53,12 @@
     Los datos se borran si limpias el caché — úsala como herramienta de trabajo, no como archivo.
   </div>
 
-  <!-- Filtros por estado -->
-  <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
+  <!-- Buscador + Filtros por estado -->
+  <div class="flex flex-wrap gap-2 mb-4 items-center">
+    <input id="searchBox" placeholder="🔎 Buscar negocio…" class="border rounded-xl px-4 py-2 text-sm w-56 focus:outline-none focus:ring-2 focus:ring-brand-500">
+    <span class="text-xs text-gray-400">|</span>
+    <div id="filters" class="flex flex-wrap gap-2"></div>
+  </div>
 
   <!-- Agregar prospecto -->
   <div class="mb-8">
@@ -216,6 +241,8 @@ function cardHTML(i, t, custom) {
   const status = st.s || "nuevo"
   const demo = i.type ? `./web-template/?type=${i.type}` : t.demo
   const sInfo = STATUSES[status]
+  const today = new Date().toISOString().slice(0, 10)
+  const overdue = st.fu && st.fu < today && !["vendido", "descartado"].includes(status)
   return `
   <div class="prospect-card bg-white rounded-2xl shadow-sm border-2 ${sInfo.border} p-4 flex flex-col ${status === "descartado" ? "opacity-50" : ""}" data-key="${k}" data-status="${status}">
     <div class="flex justify-between items-start gap-2">
@@ -229,11 +256,14 @@ function cardHTML(i, t, custom) {
       ${i.wa ? `<a href="${waLink(i.wa)}" target="_blank" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-lg font-semibold">📞 WhatsApp</a>` : ""}
       ${demo && !i.web ? `<a href="${demo}" target="_blank" class="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg font-semibold">Ver demo</a>` : ""}
     </div>
-    <div class="mt-3 pt-3 border-t flex items-center gap-2">
+    ${overdue ? `<p class="text-[10px] font-bold text-red-600 mt-1">⚠ Seguimiento vencido (${st.fu})</p>` : ""}
+    <div class="mt-3 pt-3 border-t flex flex-wrap items-center gap-2">
       <select data-f="s" class="text-xs font-semibold rounded-lg px-2 py-1.5 border-0 cursor-pointer ${sInfo.color}">
         ${Object.entries(STATUSES).map(([k2, s2]) => `<option value="${k2}" ${k2 === status ? "selected" : ""}>${s2.label}</option>`).join("")}
       </select>
-      <input data-f="n" value="${esc(st.n)}" placeholder="+ nota…" class="flex-1 text-xs border rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+      <input data-f="fu" type="date" value="${st.fu || ""}" title="Fecha de seguimiento"
+        class="text-xs border rounded-lg px-2 py-1.5 ${overdue ? "border-red-400 text-red-600 font-bold" : ""}">
+      <input data-f="n" value="${esc(st.n)}" placeholder="+ nota…" class="flex-1 min-w-[120px] text-xs border rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
     </div>
   </div>`
 }
@@ -297,8 +327,9 @@ document.getElementById("groups").addEventListener("change", e => {
   const card = e.target.closest(".prospect-card")
   if (!card || !e.target.dataset.f) return
   const name = decodeURIComponent(card.dataset.key)
-  setState(name, e.target.dataset.f === "s" ? { s: e.target.value } : { n: e.target.value })
-  if (e.target.dataset.f === "s") { renderFilters(); render() }
+  const f = e.target.dataset.f
+  setState(name, { [f]: e.target.value })
+  if (f === "s" || f === "fu") { renderFilters(); render() }
 })
 document.getElementById("groups").addEventListener("input", e => {
   const card = e.target.closest(".prospect-card")
@@ -354,6 +385,103 @@ const priColors = { "🔥 Alta": "bg-red-100 text-red-700", "Alta": "bg-orange-1
 
 render()
 
+// ===================== Seguridad y respaldo =====================
+const PIN_KEY = "dorbyte_pin", OK_KEY = "dorbyte_pin_ok"
+const $ = id => document.getElementById(id)
+
+function lockUI(msg) {
+  $("lockScreen").classList.remove("hidden")
+  $("app").classList.add("hidden")
+  $("pinError").textContent = msg || ""
+  $("pinInput").value = ""
+  $("pinInput").focus()
+}
+function unlock() {
+  $("lockScreen").classList.add("hidden")
+  $("app").classList.remove("hidden")
+}
+
+const storedPin = () => localStorage.getItem(PIN_KEY)
+const isUnlocked = () => sessionStorage.getItem(OK_KEY) === "1"
+
+function tryPin() {
+  const v = $("pinInput").value.trim()
+  const pin = storedPin()
+  if (!pin) { // primera vez: crear PIN (mínimo 4 dígitos)
+    if (v.length >= 4) {
+      localStorage.setItem(PIN_KEY, v)
+      sessionStorage.setItem(OK_KEY, "1")
+      unlock()
+    } else {
+      $("pinError").textContent = "Crea un PIN de 4+ dígitos (se pedirá la primera vez)"
+      $("pinHint").textContent = "Primera vez: define tu PIN de acceso"
+    }
+    return
+  }
+  if (v === pin) { sessionStorage.setItem(OK_KEY, "1"); unlock() }
+  else { $("pinError").textContent = "PIN incorrecto"; $("pinInput").value = "" }
+}
+$("pinBtn").addEventListener("click", tryPin)
+$("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") tryPin() })
+$("pinReset").addEventListener("click", () => {
+  if (confirm("¿Restablecer el PIN? Perderás acceso hasta crear uno nuevo.")) {
+    localStorage.removeItem(PIN_KEY); sessionStorage.removeItem(OK_KEY)
+    $("pinReset").classList.add("hidden"); lockUI()
+  }
+})
+// mostrar reset tras 3 intentos fallidos
+let pinFails = 0
+$("pinInput").addEventListener("input", () => {
+  if (++pinFails >= 3) $("pinReset").classList.remove("hidden")
+})
+$("btnPin").addEventListener("click", () => { sessionStorage.removeItem(OK_KEY); lockUI() })
+
+// Respaldo / restauración
+$("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" })
+  const a = document.createElement("a")
+  a.href = URL.createObjectURL(blob)
+  a.download = "dorbyte_prospectos_" + new Date().toISOString().slice(0, 10) + ".json"
+  a.click()
+  URL.revokeObjectURL(a.href)
+})
+$("btnImport").addEventListener("click", () => $("importFile").click())
+$("importFile").addEventListener("change", e => {
+  const f = e.target.files[0]
+  if (!f) return
+  const r = new FileReader()
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result)
+      if (!data.custom || !data.state) throw 0
+      DB = data; save(); render(); renderFilters()
+      alert("Respaldo restaurado ✔")
+    } catch { alert("Archivo no válido") }
+  }
+  r.readAsText(f)
+  e.target.value = ""
+})
+
+// Buscador
+let searchTerm = ""
+$("searchBox").addEventListener("input", e => {
+  searchTerm = e.target.value.toLowerCase()
+  document.querySelectorAll(".prospect-card").forEach(c => {
+    const name = decodeURIComponent(c.dataset.key).toLowerCase()
+    const note = c.querySelector("[data-f=n]").value.toLowerCase()
+    const matchSearch = !searchTerm || name.includes(searchTerm) || note.includes(searchTerm)
+    const matchFilter = filter === "todos" || c.dataset.status === filter
+    c.style.display = (matchSearch && matchFilter) ? "" : "none"
+  })
+})
+
+// Al cargar: pedir PIN si no hay sesión
+if (!isUnlocked()) {
+  if (!storedPin()) $("pinHint").textContent = "Primera vez: define tu PIN de acceso"
+  lockUI()
+}
+
 </script>
+</div><!-- /#app -->
 </body>
 </html>
