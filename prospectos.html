@@ -270,7 +270,7 @@ function cardHTML(i, t, custom) {
 
 function render() {
   // grupo de prospectos manuales
-  const allGroups = [...GROUPS]
+  const allGroups = [...ACTIVE_GROUPS]
   if (DB.custom.length) {
     allGroups.unshift({
       title: "➕ Mis prospectos", priority: "Manual", color: "purple",
@@ -364,11 +364,88 @@ document.getElementById("addForm").addEventListener("submit", e => {
   render()
 })
 
+// ===================== Carga remota desde Google Sheet =====================
+// Columnas esperadas (fila 1 = encabezados):
+// grupo, nombre, demo, nota, direccion, barrio, whatsapp, tiene_web
+// "demo" = tipo de template (restaurante, panaderia, hotel, farmacia, dentista,
+//          peluqueria, ropa, tecnologia, taller, veterinaria, gimnasio,
+//          inmobiliaria, profesional, spa, academia, local_businesses)
+// "grupo" = nombre simple del grupo (se normaliza, sin emojis ni tildes)
+// "tiene_web" = "si" marca el negocio como que ya tiene página
+const GROUP_MAP = {
+  restaurantes:    { title: "🍽️ Restaurantes y cafés",        priority: "🔥 Alta" },
+  panaderias:      { title: "🥐 Panaderías y repostería",      priority: "🔥 Alta" },
+  hoteles:         { title: "🏨 Hoteles y hospedaje",           priority: "🔥 Alta" },
+  salud:           { title: "💊 Salud y farmacia",             priority: "Alta" },
+  moda:            { title: "👕 Moda y tecnología",            priority: "Media" },
+  talleres:        { title: "🔧 Talleres y construcción",      priority: "Media" },
+  servicios:       { title: "⚖️ Servicios profesionales",     priority: "Media" },
+  supermercados:   { title: "🛒 Supermercados y merca",        priority: "Media" },
+  "con web":       { title: "✅ Ya tienen web (baja prioridad)", priority: "Baja" }
+}
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim()
+
+let ACTIVE_GROUPS = GROUPS
+
+function buildGroupsFromSheet(rows) {
+  const map = new Map()
+  rows.forEach(r => {
+    const g = norm(r.grupo || r.Grupo || "")
+    if (!g || !r.nombre && !r.Nombre) return
+    const conf = GROUP_MAP[g] || { title: "📌 " + (r.grupo || "Otros"), priority: "Media" }
+    if (!map.has(conf.title)) map.set(conf.title, { title: conf.title, priority: conf.priority, items: [] })
+    const wa = String(r.whatsapp || r.Whatsapp || "").replace(/\D/g, "")
+    map.get(conf.title).items.push({
+      name: r.nombre || r.Nombre || "",
+      note: r.nota || r.Nota || "",
+      addr: r.direccion || r.Direccion || "",
+      barrio: r.barrio || r.Barrio || "",
+      wa: wa || undefined,
+      web: /^(si|sí|true|1|x)$/i.test(String(r.tiene_web || r.Tiene_web || "")),
+      type: norm(r.demo || r.Demo || "") || undefined
+    })
+  })
+  return [...map.values()]
+}
+
+function loadRemoteSheet() {
+  if (!CONFIG.prospectosSheet) return
+  const base = CONFIG.prospectosSheet.replace(/\/+$/, "")
+  const cb = "gsCb" + Date.now()
+  window[cb] = res => {
+    try {
+      const cols = (res.table.cols || []).map(c => norm(c.label || c.id || ""))
+      const idx = name => cols.findIndex(c => c.includes(name))
+      const gi = idx("grupo"), ni = idx("nombre"), di = idx("demo"), ti = idx("nota"),
+            ai = idx("direccion") >= 0 ? idx("direccion") : idx("dir"),
+            bi = idx("barrio"), wi = idx("whatsapp") >= 0 ? idx("whatsapp") : idx("telefono"),
+            ei = idx("tiene") >= 0 ? idx("tiene") : idx("web")
+      const rows = (res.table.rows || []).map(row => {
+        const o = {}
+        ;["grupo","nombre","demo","nota","direccion","barrio","whatsapp","tiene_web"].forEach((k, i) => {
+          const ci = [gi, ni, di, ti, ai, bi, wi, ei][i]
+          o[k] = ci >= 0 && row.c[ci] ? (row.c[ci].v ?? "") : ""
+        })
+        return o
+      }).filter(r => r.nombre)
+      const groups = buildGroupsFromSheet(rows)
+      if (groups.length) { ACTIVE_GROUPS = groups; render(); renderFilters() }
+    } catch (e) { /* si falla, queda la lista integrada */ }
+    delete window[cb]
+    document.head.removeChild(document.getElementById(cb + "_s"))
+  }
+  const s = document.createElement("script")
+  s.id = cb + "_s"
+  s.src = `${base}${base.includes("?") ? "&" : "?"}tqx=out:json&headers=1`
+  document.head.appendChild(s)
+}
+
 // stats rápidas
-const total = GROUPS.reduce((a, g) => a + g.items.length, 0)
-const withWeb = GROUPS.find(g => g.title.startsWith("✅")).items.length
+const total = ACTIVE_GROUPS.reduce((a, g) => a + g.items.length, 0)
+const webGroup = ACTIVE_GROUPS.find(g => g.title.startsWith("✅"))
+const withWeb = webGroup ? webGroup.items.length : 0
 const noWeb = total - withWeb
-const withPhone = GROUPS.reduce((a, g) => a + g.items.filter(i => i.wa).length, 0)
+const withPhone = ACTIVE_GROUPS.reduce((a, g) => a + g.items.filter(i => i.wa).length, 0)
 
 document.getElementById("stats").innerHTML = [
   [total + DB.custom.length, "Negocios listados", "text-gray-900"],
@@ -384,6 +461,7 @@ document.getElementById("stats").innerHTML = [
 const priColors = { "🔥 Alta": "bg-red-100 text-red-700", "Alta": "bg-orange-100 text-orange-700", "Media": "bg-blue-100 text-blue-700", "Baja": "bg-gray-200 text-gray-600", "Manual": "bg-purple-100 text-purple-700" }
 
 render()
+loadRemoteSheet()
 
 // ===================== Seguridad y respaldo =====================
 const PIN_KEY = "dorbyte_pin", OK_KEY = "dorbyte_pin_ok"

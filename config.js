@@ -27,7 +27,11 @@ testimonials: [
 // Mensaje prellenado de WhatsApp (opcional)
 // whatsappMessage: "Hola, quiero información sobre Mi Negocio",
 
-type: "restaurante" // cambia esto: taller | peluqueria | restaurante | ropa | tecnologia
+type: "restaurante", // cambia esto: taller | peluqueria | restaurante | ropa | tecnologia
+
+// URL del Google Sheet con la lista de prospectos (CSV publicado).
+// Déjalo vacío para usar la lista integrada en prospectos.html
+prospectosSheet: "",
 
  // cambia esto
 
