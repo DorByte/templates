@@ -408,35 +408,53 @@ function buildGroupsFromSheet(rows) {
   return [...map.values()]
 }
 
+function rowsToGroups(rows) {
+  return buildGroupsFromSheet(rows)
+}
+
+function applyRows(rows) {
+  const groups = rowsToGroups(rows)
+  if (groups.length) { ACTIVE_GROUPS = groups; render(); renderFilters() }
+}
+
 function loadRemoteSheet() {
   if (!CONFIG.prospectosSheet) return
   const base = CONFIG.prospectosSheet.replace(/\/+$/, "")
+  const isApi = base.includes("script.google.com")
   const cb = "gsCb" + Date.now()
   window[cb] = res => {
     try {
-      const cols = (res.table.cols || []).map(c => norm(c.label || c.id || ""))
-      const idx = name => cols.findIndex(c => c.includes(name))
-      const gi = idx("grupo"), ni = idx("nombre"), di = idx("demo"), ti = idx("nota"),
-            ai = idx("direccion") >= 0 ? idx("direccion") : idx("dir"),
-            bi = idx("barrio"), wi = idx("whatsapp") >= 0 ? idx("whatsapp") : idx("telefono"),
-            ei = idx("tiene") >= 0 ? idx("tiene") : idx("web")
-      const rows = (res.table.rows || []).map(row => {
-        const o = {}
-        ;["grupo","nombre","demo","nota","direccion","barrio","whatsapp","tiene_web"].forEach((k, i) => {
-          const ci = [gi, ni, di, ti, ai, bi, wi, ei][i]
-          o[k] = ci >= 0 && row.c[ci] ? (row.c[ci].v ?? "") : ""
-        })
-        return o
-      }).filter(r => r.nombre)
-      const groups = buildGroupsFromSheet(rows)
-      if (groups.length) { ACTIVE_GROUPS = groups; render(); renderFilters() }
+      if (isApi) {
+        applyRows(res) // la API ya devuelve [{grupo, nombre, ...}]
+      } else {
+        // Modo Sheet público: gviz JSONP
+        const cols = (res.table.cols || []).map(c => norm(c.label || c.id || ""))
+        const idx = name => cols.findIndex(c => c.includes(name))
+        const ci = [
+          idx("grupo"), idx("nombre"), idx("demo"), idx("nota"),
+          idx("direccion") >= 0 ? idx("direccion") : idx("dir"),
+          idx("barrio"),
+          idx("whatsapp") >= 0 ? idx("whatsapp") : idx("telefono"),
+          idx("tiene") >= 0 ? idx("tiene") : idx("web")
+        ]
+        const keys = ["grupo", "nombre", "demo", "nota", "direccion", "barrio", "whatsapp", "tiene_web"]
+        const rows = (res.table.rows || []).map(row => {
+          const o = {}
+          keys.forEach((k, i) => { o[k] = ci[i] >= 0 && row.c[ci[i]] ? (row.c[ci[i]].v ?? "") : "" })
+          return o
+        }).filter(r => r.nombre)
+        applyRows(rows)
+      }
     } catch (e) { /* si falla, queda la lista integrada */ }
     delete window[cb]
-    document.head.removeChild(document.getElementById(cb + "_s"))
+    const s = document.getElementById(cb + "_s")
+    if (s) s.remove()
   }
   const s = document.createElement("script")
   s.id = cb + "_s"
-  s.src = `${base}${base.includes("?") ? "&" : "?"}tqx=out:json&headers=1`
+  s.src = isApi
+    ? `${base}?callback=${cb}`
+    : `${base}${base.includes("?") ? "&" : "?"}tqx=out:json&headers=1`
   document.head.appendChild(s)
 }
 
