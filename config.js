@@ -31,7 +31,7 @@ type: "restaurante", // cambia esto: taller | peluqueria | restaurante | ropa | 
 
 // URL del Google Sheet con la lista de prospectos (CSV publicado).
 // Déjalo vacío para usar la lista integrada en prospectos.html
-prospectosSheet: "",
+prospectosSheet: "https://docs.google.com/spreadsheets/d/1iUdrlq8twIlmIzuwYTy60iodIrw-UiKC5OycTu49Zyc/gviz/tq",
 
  // cambia esto
 
