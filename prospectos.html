@@ -36,6 +36,7 @@
       <button id="btnExport" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">⬇ Respaldo</button>
       <button id="btnImport" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">⬆ Restaurar</button>
       <input id="importFile" type="file" accept=".json" class="hidden">
+      <button id="btnRefresh" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">🔄 Actualizar</button>
       <button id="btnPin" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full">🔑 PIN</button>
       <a href="./" class="bg-white text-gray-900 px-5 py-2 rounded-full text-sm font-semibold">← Catálogo</a>
     </div>
@@ -452,9 +453,17 @@ function loadRemoteSheet() {
   }
   const s = document.createElement("script")
   s.id = cb + "_s"
-  s.src = isApi
-    ? `${base}?callback=${cb}`
-    : `${base}${base.includes("?") ? "&" : "?"}tqx=out:json&headers=1`
+  if (isApi) {
+    s.src = `${base}?callback=${cb}`
+  } else {
+    // gviz responde google.visualization.Query.setResponse({...}), no callback()
+    window.google = window.google || {}
+    window.google.visualization = window.google.visualization || {}
+    const Q = window.google.visualization.Query = window.google.visualization.Query || {}
+    const prev = Q.setResponse
+    Q.setResponse = res => { try { prev && prev(res) } catch(e){} window[cb] && window[cb](res) }
+    s.src = `${base}${base.includes("?") ? "&" : "?"}tqx=out:json&headers=1`
+  }
   document.head.appendChild(s)
 }
 
@@ -531,6 +540,7 @@ $("pinInput").addEventListener("input", () => {
   if (++pinFails >= 3) $("pinReset").classList.remove("hidden")
 })
 $("btnPin").addEventListener("click", () => { sessionStorage.removeItem(OK_KEY); lockUI() })
+$("btnRefresh").addEventListener("click", () => { loadRemoteSheet(); render() })
 
 // Respaldo / restauración
 $("btnExport").addEventListener("click", () => {
