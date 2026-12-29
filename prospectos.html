@@ -25,11 +25,28 @@
 
   <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"></div>
 
-  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-10 text-sm text-amber-800">
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6 text-sm text-amber-800">
     <strong>Cómo usar esta lista:</strong> cada tarjeta muestra dirección y barrio — toca
-    "cómo llegar" para abrir Google Maps. Visita el negocio, abre la demo sugerida en tu celular,
-    ofrece hacerles una versión con sus datos. Los que tienen 📞 tienen número registrado —
-    puedes escribirles directo por WhatsApp antes o después de visitar.
+    "cómo llegar" para abrir Google Maps. Cambia el <strong>estado</strong> y escribe
+    <strong>notas</strong> en cada tarjeta: todo se guarda solo en este navegador.
+    Los datos se borran si limpias el caché — úsala como herramienta de trabajo, no como archivo.
+  </div>
+
+  <!-- Filtros por estado -->
+  <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
+
+  <!-- Agregar prospecto -->
+  <div class="mb-8">
+    <button id="btnAdd" class="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">➕ Agregar prospecto</button>
+    <form id="addForm" class="hidden mt-4 bg-white rounded-2xl shadow-sm border p-5 grid sm:grid-cols-2 gap-3">
+      <input id="fName" required placeholder="Nombre del negocio *" class="border rounded-xl px-4 py-2.5 text-sm">
+      <input id="fWa" placeholder="WhatsApp (ej: 573001234567)" class="border rounded-xl px-4 py-2.5 text-sm">
+      <input id="fAddr" placeholder="Dirección (ej: Cl. 7 #20-42)" class="border rounded-xl px-4 py-2.5 text-sm">
+      <input id="fBarrio" placeholder="Barrio / zona" class="border rounded-xl px-4 py-2.5 text-sm">
+      <select id="fTipo" class="border rounded-xl px-4 py-2.5 text-sm"></select>
+      <input id="fNote" placeholder="Nota (qué vende, contacto, etc.)" class="border rounded-xl px-4 py-2.5 text-sm">
+      <button type="submit" class="sm:col-span-2 bg-green-500 text-white py-3 rounded-xl font-semibold text-sm">Guardar prospecto</button>
+    </form>
   </div>
 
   <div id="groups"></div>
@@ -150,15 +167,180 @@ const TEMPLATES = {
   "✅ Ya tienen web (baja prioridad)": { label: "—", demo: "" }
 }
 
+// ===================== CRM: estados, notas, prospectos propios =====================
+const LS_KEY = "dorbyte_prospectos_v1"
+const STATUSES = {
+  nuevo:      { label: "🆕 Nuevo",      color: "bg-gray-100 text-gray-600",   border: "border-gray-300" },
+  contactado: { label: "📞 Contactado", color: "bg-blue-100 text-blue-700",   border: "border-blue-400" },
+  proceso:    { label: "🤝 En proceso", color: "bg-amber-100 text-amber-700", border: "border-amber-400" },
+  vendido:    { label: "✅ Vendido",    color: "bg-green-100 text-green-700", border: "border-green-500" },
+  descartado: { label: "❌ Descartado", color: "bg-red-100 text-red-600",     border: "border-red-300" }
+}
+
+let DB = { custom: [], state: {} }
+try { DB = Object.assign(DB, JSON.parse(localStorage.getItem(LS_KEY) || "{}")) } catch(e) {}
+const save = () => localStorage.setItem(LS_KEY, JSON.stringify(DB))
+const getState = name => DB.state[name] || {}
+const setState = (name, patch) => { DB.state[name] = Object.assign(getState(name), patch); save() }
+
+// Rubros para prospectos manuales → demo sugerida
+const RUBROS = {
+  "Restaurante / Café": "restaurante",
+  "Panadería": "panaderia",
+  "Hotel / Hospedaje": "hotel",
+  "Farmacia / Droguería": "farmacia",
+  "Dental / Salud": "dentista",
+  "Barbería / Estética": "peluqueria",
+  "Ropa / Tienda": "ropa",
+  "Tecnología": "tecnologia",
+  "Taller / Reparación": "taller",
+  "Veterinaria": "veterinaria",
+  "Gimnasio": "gimnasio",
+  "Inmobiliaria": "inmobiliaria",
+  "Abogado / Profesional": "profesional",
+  "Spa / Belleza": "spa",
+  "Academia": "academia",
+  "Negocio local": "local_businesses"
+}
+
+const waLink = wa => `https://wa.me/${wa}?text=${encodeURIComponent("Hola, le escribo de Dorbyte. Hacemos páginas web para negocios.")}`
+const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+const key = name => encodeURIComponent(name)
+
+let filter = "todos"
+
+function cardHTML(i, t, custom) {
+  const name = i.name
+  const k = key(name)
+  const st = getState(name)
+  const status = st.s || "nuevo"
+  const demo = i.type ? `./web-template/?type=${i.type}` : t.demo
+  const sInfo = STATUSES[status]
+  return `
+  <div class="prospect-card bg-white rounded-2xl shadow-sm border-2 ${sInfo.border} p-4 flex flex-col ${status === "descartado" ? "opacity-50" : ""}" data-key="${k}" data-status="${status}">
+    <div class="flex justify-between items-start gap-2">
+      <h3 class="font-bold">${name}</h3>
+      ${i.web ? '<span class="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full whitespace-nowrap">tiene web</span>' : ""}
+    </div>
+    ${i.addr || i.barrio ? `
+    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + " Melgar Tolima")}" target="_blank" class="text-xs text-blue-500 hover:underline mt-1">📍 ${[i.addr, i.barrio].filter(Boolean).join(" · ")} · cómo llegar</a>` : ""}
+    <p class="text-xs text-gray-500 mt-1 flex-1">${i.note || ""}</p>
+    <div class="flex flex-wrap gap-2 mt-3">
+      ${i.wa ? `<a href="${waLink(i.wa)}" target="_blank" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-lg font-semibold">📞 WhatsApp</a>` : ""}
+      ${demo && !i.web ? `<a href="${demo}" target="_blank" class="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg font-semibold">Ver demo</a>` : ""}
+    </div>
+    <div class="mt-3 pt-3 border-t flex items-center gap-2">
+      <select data-f="s" class="text-xs font-semibold rounded-lg px-2 py-1.5 border-0 cursor-pointer ${sInfo.color}">
+        ${Object.entries(STATUSES).map(([k2, s2]) => `<option value="${k2}" ${k2 === status ? "selected" : ""}>${s2.label}</option>`).join("")}
+      </select>
+      <input data-f="n" value="${esc(st.n)}" placeholder="+ nota…" class="flex-1 text-xs border rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+    </div>
+  </div>`
+}
+
+function render() {
+  // grupo de prospectos manuales
+  const allGroups = [...GROUPS]
+  if (DB.custom.length) {
+    allGroups.unshift({
+      title: "➕ Mis prospectos", priority: "Manual", color: "purple",
+      items: DB.custom.map(c => ({ ...c, type: RUBROS[c.rubro] || "local_businesses" }))
+    })
+  }
+  // TEMPLATES por título de grupo; para manuales usar i.type
+  document.getElementById("groups").innerHTML = allGroups.map(g => {
+    const manual = g.title === "➕ Mis prospectos"
+    const t = TEMPLATES[g.title] || { label: "", demo: "" }
+    return `
+    <section class="mb-12">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <h2 class="text-xl font-extrabold">${g.title}</h2>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700">${g.priority} · ${g.items.length}</span>
+        ${!manual && t.demo ? `<a href="${t.demo}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Demo sugerida: ${t.label} →</a>` : ""}
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${g.items.map(i => cardHTML(i, manual ? { demo: "" } : t)).join("")}
+      </div>
+    </section>`
+  }).join("")
+
+  // aplicar filtro
+  document.querySelectorAll(".prospect-card").forEach(c => {
+    c.style.display = (filter === "todos" || c.dataset.status === filter) ? "" : "none"
+  })
+}
+
+function renderFilters() {
+  const counts = { todos: 0 }
+  Object.keys(STATUSES).forEach(s => counts[s] = 0)
+  document.querySelectorAll(".prospect-card").forEach(c => {
+    counts.todos++
+    counts[c.dataset.status] = (counts[c.dataset.status] || 0) + 1
+  })
+  document.getElementById("filters").innerHTML =
+    `<button data-f="todos" class="text-xs font-bold px-3 py-1.5 rounded-full ${filter === "todos" ? "bg-gray-900 text-white" : "bg-white border"}">Todos (${counts.todos})</button>` +
+    Object.entries(STATUSES).map(([k, s]) =>
+      `<button data-f="${k}" class="text-xs font-bold px-3 py-1.5 rounded-full ${filter === k ? s.color + " ring-2 ring-offset-1" : "bg-white border"}">${s.label} (${counts[k] || 0})</button>`
+    ).join("")
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]")
+  if (!b) return
+  filter = b.dataset.f
+  renderFilters()
+  render()
+})
+
+// Delegación: cambios en select/input de cada tarjeta
+document.getElementById("groups").addEventListener("change", e => {
+  const card = e.target.closest(".prospect-card")
+  if (!card || !e.target.dataset.f) return
+  const name = decodeURIComponent(card.dataset.key)
+  setState(name, e.target.dataset.f === "s" ? { s: e.target.value } : { n: e.target.value })
+  if (e.target.dataset.f === "s") { renderFilters(); render() }
+})
+document.getElementById("groups").addEventListener("input", e => {
+  const card = e.target.closest(".prospect-card")
+  if (!card || e.target.dataset.f !== "n") return
+  setState(decodeURIComponent(card.dataset.key), { n: e.target.value })
+})
+
+// Formulario agregar prospecto
+document.getElementById("fTipo").innerHTML =
+  `<option value="">Tipo de negocio…</option>` +
+  Object.keys(RUBROS).map(r => `<option>${r}</option>`).join("")
+
+document.getElementById("btnAdd").addEventListener("click", () =>
+  document.getElementById("addForm").classList.toggle("hidden"))
+
+document.getElementById("addForm").addEventListener("submit", e => {
+  e.preventDefault()
+  const c = {
+    name: document.getElementById("fName").value.trim(),
+    wa: document.getElementById("fWa").value.trim().replace(/\D/g, ""),
+    addr: document.getElementById("fAddr").value.trim(),
+    barrio: document.getElementById("fBarrio").value.trim(),
+    rubro: document.getElementById("fTipo").value,
+    note: document.getElementById("fNote").value.trim() || "Agregado manualmente"
+  }
+  if (!c.name) return
+  if (c.wa && !c.wa.startsWith("57")) c.wa = "57" + c.wa
+  DB.custom.unshift(c)
+  save()
+  e.target.reset()
+  e.target.classList.add("hidden")
+  render()
+})
+
+// stats rápidas
 const total = GROUPS.reduce((a, g) => a + g.items.length, 0)
 const withWeb = GROUPS.find(g => g.title.startsWith("✅")).items.length
 const noWeb = total - withWeb
 const withPhone = GROUPS.reduce((a, g) => a + g.items.filter(i => i.wa).length, 0)
 
-const priColors = { "🔥 Alta": "bg-red-100 text-red-700", "Alta": "bg-orange-100 text-orange-700", "Media": "bg-blue-100 text-blue-700", "Baja": "bg-gray-200 text-gray-600" }
-
 document.getElementById("stats").innerHTML = [
-  [total, "Negocios listados", "text-gray-900"],
+  [total + DB.custom.length, "Negocios listados", "text-gray-900"],
   [noWeb, "Sin página web", "text-red-600"],
   [withWeb, "Ya tienen web", "text-green-600"],
   [withPhone, "Con teléfono registrado", "text-blue-600"]
@@ -168,35 +350,10 @@ document.getElementById("stats").innerHTML = [
     <p class="text-xs text-gray-500 mt-1">${l}</p>
   </div>`).join("")
 
-const waLink = wa => `https://wa.me/${wa}?text=${encodeURIComponent("Hola, le escribo de Dorbyte. Hacemos páginas web para negocios.")}`
+const priColors = { "🔥 Alta": "bg-red-100 text-red-700", "Alta": "bg-orange-100 text-orange-700", "Media": "bg-blue-100 text-blue-700", "Baja": "bg-gray-200 text-gray-600", "Manual": "bg-purple-100 text-purple-700" }
 
-document.getElementById("groups").innerHTML = GROUPS.map(g => {
-  const t = TEMPLATES[g.title] || { label: "", demo: "" }
-  return `
-  <section class="mb-12">
-    <div class="flex flex-wrap items-center gap-3 mb-4">
-      <h2 class="text-xl font-extrabold">${g.title}</h2>
-      <span class="text-xs font-bold px-3 py-1 rounded-full ${priColors[g.priority] || "bg-gray-100"}">${g.priority} · ${g.items.length}</span>
-      ${t.demo ? `<a href="${t.demo}" target="_blank" class="text-xs font-semibold text-blue-600 hover:underline">Demo sugerida: ${t.label} →</a>` : ""}
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      ${g.items.map(i => `
-        <div class="bg-white rounded-2xl shadow-sm border p-4 flex flex-col">
-          <div class="flex justify-between items-start gap-2">
-            <h3 class="font-bold">${i.name}</h3>
-            ${i.web ? '<span class="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full whitespace-nowrap">tiene web</span>' : ""}
-          </div>
-          ${i.addr || i.barrio ? `
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.name + " Melgar Tolima")}" target="_blank" class="text-xs text-blue-500 hover:underline mt-1">📍 ${[i.addr, i.barrio].filter(Boolean).join(" · ")} · cómo llegar</a>` : ""}
-          <p class="text-xs text-gray-500 mt-1 flex-1">${i.note || ""}</p>
-          <div class="flex gap-2 mt-3">
-            ${i.wa ? `<a href="${waLink(i.wa)}" target="_blank" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-lg font-semibold">📞 WhatsApp</a>` : ""}
-            ${t.demo && !i.web ? `<a href="${t.demo}" target="_blank" class="text-xs bg-gray-900 text-white px-3 py-1.5 rounded-lg font-semibold">Ver demo</a>` : ""}
-          </div>
-        </div>`).join("")}
-    </div>
-  </section>`
-}).join("")
+render()
+
 </script>
 </body>
 </html>
